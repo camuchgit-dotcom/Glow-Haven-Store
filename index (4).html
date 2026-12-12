@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Haven — Online Store for Kids Clothing, Wigs, Braids &amp; Beauty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mpesa: {
+                            DEFAULT: '#43B02A',
+                            dark: '#338A1F',
+                            light: '#EAF8E6'
+                        },
+                        boutique: {
+                            DEFAULT: '#9D174D',
+                            dark: '#831843',
+                            light: '#FDF2F8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-rose-50/40 text-slate-800 antialiased pb-28">
+
+    <!-- Owner Control Bar (Hidden from customers unless unlocked via footer) -->
+    <div id="owner-bar" class="bg-slate-900 text-white text-xs py-2 px-4 sticky top-0 z-50 shadow hidden">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-mpesa animate-pulse"></span>
+                <span>Owner Mode • Pochi: <strong id="bar-till" class="text-mpesa">0707667601</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleOwnerModal()" class="bg-boutique hover:bg-boutique-dark text-white px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">
+                    Edit Prices / Stock
+                </button>
+                <button onclick="downloadShopHtml()" class="bg-mpesa hover:bg-mpesa-dark text-white px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer">
+                    Download Shop File
+                </button>
+                <button onclick="lockOwnerMode()" class="bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg font-semibold transition cursor-pointer">
+                    Hide
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Storefront Header -->
+    <header class="bg-white border-b border-rose-100 shadow-sm sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-boutique to-rose-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+                    GH
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 id="display-shop-name" class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">Glow Haven</h1>
+                        <span class="bg-mpesa-light text-mpesa-dark text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
+                            Online Store • M-Pesa
+                        </span>
+                    </div>
+                    <p id="display-tagline" class="text-xs sm:text-sm text-slate-500 truncate">Online Store • Kids Clothing, Wigs, Braids, Beauty &amp; Hair Accessories • Nairobi &amp; Countrywide</p>
+                </div>
+            </div>
+            <a href="#checkout-section" class="shrink-0 bg-boutique hover:bg-boutique-dark text-white px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow transition">
+                <span>Bag</span>
+                <span id="header-cart-count" class="bg-white text-boutique text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+            </a>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar" id="category-tabs">
+            <button onclick="filterCategory('All')" data-cat="All" class="cat-btn bg-boutique text-white px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer">All Stock</button>
+            <button onclick="filterCategory('Braids')" data-cat="Braids" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Braids</button>
+            <button onclick="filterCategory('Wigs')" data-cat="Wigs" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Wigs</button>
+            <button onclick="filterCategory('Kids Clothing')" data-cat="Kids Clothing" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Kids Clothing</button>
+            <button onclick="filterCategory('Beauty Products')" data-cat="Beauty Products" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Beauty Products</button>
+            <button onclick="filterCategory('Hair Accessories')" data-cat="Hair Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Hair Accessories</button>
+            <button onclick="filterCategory('Bonnets Sale')" data-cat="Bonnets Sale" class="cat-btn bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer">🔥 Bonnets Sale</button>
+            <span class="pr-3 shrink-0"></span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 pt-5">
+        <!-- Fast M-Pesa Banner -->
+        <div class="bg-gradient-to-r from-boutique to-rose-700 text-white rounded-2xl p-4 mb-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <p class="text-xs uppercase tracking-wider text-rose-200 font-bold">100% Online Store • Doorstep &amp; Parcel Delivery</p>
+                <p class="text-sm sm:text-base font-bold mt-0.5">Order online &amp; pay straight to Pochi la Biashara: <span id="banner-till" class="underline decoration-mpesa decoration-2">0707667601</span></p>
+            </div>
+            <button onclick="copyTillNumber(this)" class="bg-white text-boutique hover:bg-rose-50 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                Copy 0707667601
+            </button>
+        </div>
+
+        <!-- Product Grid -->
+        <section>
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-lg font-extrabold text-slate-900">Available for Same-Day Dispatch</h2>
+                <span id="item-count-label" class="text-xs text-slate-500 font-medium">28 item(s) ready</span>
+            </div>
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- Checkout & M-Pesa Payment Section -->
+        <section id="checkout-section" class="mt-8 bg-white rounded-3xl border border-rose-100 shadow-lg p-5 sm:p-6">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-1">Your Shopping Bag &amp; M-Pesa Checkout</h2>
+            <p class="text-xs text-slate-500 mb-4">1. Confirm your items &amp; delivery • 2. Pay via M-Pesa Pochi • 3. Send order to WhatsApp</p>
+
+            <!-- Cart Items -->
+            <div id="cart-items-container" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl p-3 bg-slate-50/60 mb-4">
+                <p class="text-sm text-slate-400 text-center py-4">Your bag is empty. Tap <strong>+ Add</strong> on any item above.</p>
+            </div>
+
+            <!-- Online Delivery Options -->
+            <div class="mb-4">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">Select Delivery Method</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-boutique transition">
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="delivery" value="Nairobi CBD Rider Drop-off" data-fee="150" checked onchange="updateTotals()" class="accent-mpesa w-4 h-4">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">Nairobi CBD</div>
+                                <div class="text-[11px] text-slate-500">Same-Day Rider Drop</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-slate-700">KES 150</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-boutique transition">
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="delivery" value="Nairobi Estates Doorstep Rider" data-fee="300" onchange="updateTotals()" class="accent-mpesa w-4 h-4">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">Nairobi Estates</div>
+                                <div class="text-[11px] text-slate-500">Doorstep Delivery</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-slate-700">KES 300</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-boutique transition">
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="delivery" value="Countrywide Parcel" data-fee="350" onchange="updateTotals()" class="accent-mpesa w-4 h-4">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">Countrywide</div>
+                                <div class="text-[11px] text-slate-500">Super Metro / Wells Fargo</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-slate-700">KES 350</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Customer Details -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+                    <input type="text" id="cust-name" placeholder="e.g. Faith Wanjiku" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-boutique">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                    <input type="tel" id="cust-phone" placeholder="e.g. 0712345678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-boutique">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Location &amp; Color/Size</label>
+                    <input type="text" id="cust-location" placeholder="e.g. Kilimani / Braid Color 1B" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-boutique">
+                </div>
+            </div>
+
+            <!-- Totals & M-Pesa Payment Box -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                <!-- M-Pesa Pochi Box -->
+                <div class="bg-mpesa-light border-2 border-mpesa rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-mpesa-dark">Lipa na M-Pesa • Pochi la Biashara</span>
+                            <span class="bg-mpesa text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Instant Cash</span>
+                        </div>
+                        <p class="text-xs text-slate-700 mt-1">1. Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Pochi la Biashara</strong> (or dial <strong>*334#</strong>).</p>
+                        <p class="text-xs text-slate-700 mt-1">2. Enter Phone Number:</p>
+                        <div class="mt-2 bg-white rounded-xl p-2.5 flex items-center justify-between border border-mpesa/30">
+                            <span id="checkout-till" class="text-lg font-extrabold text-slate-900 tracking-wide">0707667601</span>
+                            <button onclick="copyTillNumber(this)" id="copy-btn" class="bg-mpesa hover:bg-mpesa-dark text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                Copy Number
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label class="block text-[11px] font-bold text-mpesa-dark mb-1">Paste M-Pesa Confirmation Code (Optional)</label>
+                        <input type="text" id="mpesa-code" placeholder="e.g. QK94H72X1P" class="w-full px-3 py-2 rounded-xl border border-mpesa/40 bg-white text-xs uppercase font-mono focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Summary & WhatsApp Send -->
+                <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col justify-between">
+                    <div class="space-y-1.5 text-sm">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Items Subtotal:</span>
+                            <span id="subtotal-amount">KES 0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Delivery Fee:</span>
+                            <span id="delivery-amount">KES 0</span>
+                        </div>
+                        <div class="border-t border-slate-700 pt-2 flex justify-between text-lg font-extrabold text-white">
+                            <span>Total to Pay:</span>
+                            <span id="total-amount" class="text-mpesa">KES 0</span>
+                        </div>
+                    </div>
+
+                    <button onclick="sendWhatsAppOrder()" class="mt-4 w-full bg-mpesa hover:bg-mpesa-dark text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm transition cursor-pointer">
+                        <span>Send Order on WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Combo Offer & Reviews -->
+        <section class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-gradient-to-br from-rose-900 via-fuchsia-900 to-slate-900 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                <div>
+                    <span class="inline-block bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2">
+                        Glow Haven Online Deal
+                    </span>
+                    <h3 class="text-lg font-extrabold leading-snug">Free Satin Scrunchie + KES 100 Off Braid &amp; Wig Care</h3>
+                    <p class="text-xs text-rose-100 mt-1.5 leading-relaxed">
+                        Order any <strong>Wig</strong>, <strong>3+ Packs of Braids</strong>, or spend over <strong>KES 2,500</strong> on Kids Clothing &amp; Beauty Products and get a complimentary satin gift in your parcel!
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-rose-200">
+                    <span>Pochi la Biashara: <strong class="text-white">0707667601</strong></span>
+                    <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold">Same-Day Dispatch</span>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-extrabold text-slate-900">Loved by Mums &amp; Ladies Across Kenya</h3>
+                    <span class="text-xs font-bold text-amber-500">★★★★★ 4.9/5</span>
+                </div>
+                <div class="space-y-3 text-xs">
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <p class="text-slate-700 italic">"Ordered the French Curls braids and 18-inch HD Curly Wig at 11am, rider reached Westlands by 1pm. Soft curls and zero tangling!"</p>
+                        <div class="mt-1 font-bold text-slate-900">— Faith M., Westlands Nairobi</div>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <p class="text-slate-700 italic">"The kids cotton 2-piece sets and princess dress fit my daughters perfectly. Received my Super Metro parcel in Nakuru the next morning."</p>
+                        <div class="mt-1 font-bold text-slate-900">— Grace K., Nakuru</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer with Discreet Owner Access -->
+        <footer class="mt-8 pb-6 text-center text-xs text-slate-400">
+            <p>© 2026 Glow Haven Online Kenya • WhatsApp &amp; M-Pesa Pochi: 0707667601</p>
+            <button onclick="unlockOwnerMode()" class="mt-2 text-[11px] text-slate-400 hover:text-boutique underline cursor-pointer">
+                Shop Owner Login
+            </button>
+        </footer>
+    </main>
+
+    <!-- Floating Mobile Checkout Bar -->
+    <div id="floating-bar" class="fixed bottom-0 inset-x-0 bg-white border-t border-rose-200 shadow-2xl p-3 z-40 hidden">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <div>
+                <div class="text-[11px] text-slate-500 font-semibold"><span id="float-count">0</span> item(s) in bag</div>
+                <div class="text-base font-extrabold text-slate-900" id="float-total">KES 0</div>
+            </div>
+            <a href="#checkout-section" class="bg-boutique hover:bg-boutique-dark text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow">
+                Pay via M-Pesa →
+            </a>
+        </div>
+    </div>
+
+    <!-- Owner Settings Modal -->
+    <div id="owner-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-lg font-extrabold text-slate-900">Glow Haven Store Settings</h3>
+                <button onclick="toggleOwnerModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl px-2 cursor-pointer">×</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Shop Name</label>
+                    <input type="text" id="edit-shop-name" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pochi la Biashara / Till Number</label>
+                    <input type="text" id="edit-till" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number (2547...)</label>
+                    <input type="text" id="edit-whatsapp" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Shop Tagline</label>
+                    <input type="text" id="edit-tagline" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                </div>
+            </div>
+
+            <button onclick="saveStoreSettings()" class="w-full bg-boutique hover:bg-boutique-dark text-white font-bold py-2.5 rounded-xl text-sm mb-5 cursor-pointer">
+                Save Shop Details
+            </button>
+
+            <div class="border-t border-slate-100 pt-4">
+                <h4 class="text-sm font-extrabold text-slate-900 mb-2">Add New Product</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
+                    <input type="text" id="new-prod-name" placeholder="Product Name" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                    <input type="number" id="new-prod-price" placeholder="Price in KES (e.g. 1500)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                    <select id="new-prod-cat" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+                        <option value="Braids">Braids</option>
+                        <option value="Wigs">Wigs</option>
+                        <option value="Kids Clothing">Kids Clothing</option>
+                        <option value="Beauty Products">Beauty Products</option>
+                        <option value="Hair Accessories">Hair Accessories</option>
+                        <option value="Bonnets Sale">Bonnets Sale</option>
+                    </select>
+                    <input type="text" id="new-prod-media" placeholder="Emoji or Image URL (e.g. 🧶)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                </div>
+                <input type="text" id="new-prod-desc" placeholder="Short description (colors, length, sizes)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs mb-2.5">
+                <button onclick="addNewProduct()" class="w-full bg-mpesa hover:bg-mpesa-dark text-white font-bold py-2 rounded-xl text-xs cursor-pointer">
+                    + Add Product to Shop
+                </button>
+            </div>
+
+            <div class="mt-5">
+                <h4 class="text-xs font-extrabold uppercase text-slate-500 mb-2">Manage Existing Products</h4>
+                <div id="owner-product-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const OWNER_PIN = "7601";
+        const DEFAULT_STORE = {"shopName": "Glow Haven", "tagline": "Online Store • Kids Clothing, Wigs, Braids, Beauty & Hair Accessories • Nairobi & Countrywide", "tillNumber": "0707667601", "whatsappNumber": "254707667601", "products": [{"id": "br1", "name": "Pre-Stretched Braiding Hair (1 Pack)", "price": 400, "category": "Braids", "description": "Tangle-free, hot-water set • Colors 1, 1B, 2, 4 & Ombre • 52-inch length", "media": "🧶", "badge": "Single Pack"}, {"id": "br1b", "name": "Pre-Stretched Braiding Hair (3-Pack Full-Head Bundle)", "price": 1150, "category": "Braids", "description": "Save KES 50 • Full-head bundle • Colors 1, 1B, 2, 4 & Ombre • 52-inch", "media": "🧶", "badge": "Best Seller • Save KES 50"}, {"id": "br2", "name": "Boho / French Curls Braiding Hair (1 Pack)", "price": 850, "category": "Braids", "description": "Soft bouncy spiral curls • 22–24 inch • Natural Black & Burgundy", "media": "🌀", "badge": "Trending"}, {"id": "br2b", "name": "Boho / French Curls Braiding Hair (2-Pack Deal)", "price": 1650, "category": "Braids", "description": "Save KES 50 • Full-head 2-pack bundle • Lightweight & frizz-free curls", "media": "🌀", "badge": "2-Pack Deal"}, {"id": "br3", "name": "Faux Locs / Butterfly Locs Crochet (Full-Head Pack)", "price": 1250, "category": "Braids", "description": "Pre-looped lightweight goddess & distressed locs • Easy crochet install", "media": "👩🏾‍🦱", "badge": "Protective Style"}, {"id": "br4", "name": "Kids Pre-Stretched Rainbow & Natural Braids (1 Pack)", "price": 350, "category": "Braids", "description": "Soft, itch-free lightweight fibers gentle on kids' scalps • School & holiday colors", "media": "🌈", "badge": "Kids Single"}, {"id": "br4b", "name": "Kids Pre-Stretched Braids (2-Pack Set)", "price": 650, "category": "Braids", "description": "Save KES 50 • Gentle, itch-free fibers for kids' braids & cornrows", "media": "🌈", "badge": "Kids 2-Pack"}, {"id": "kc1", "name": "Kids Cotton 2-Piece Jogger Set", "price": 1650, "category": "Kids Clothing", "description": "Soft breathable cotton • Sizes 2–8 yrs • Unisex colors", "media": "👕", "badge": "Best Seller"}, {"id": "kc2", "name": "Girls Tulle Princess Party Dress", "price": 2200, "category": "Kids Clothing", "description": "Birthday & church ready • Sizes 1–7 yrs • Blush Pink & Lilac", "media": "👗", "badge": "Hot Pick"}, {"id": "kc3", "name": "Kids Denim Jacket & Tee Combo", "price": 2500, "category": "Kids Clothing", "description": "Trendy wash denim + inner cotton tee • Ages 3–10 yrs", "media": "🧥", "badge": "New Arrival"}, {"id": "kc4", "name": "Baby Soft Cotton 3-Pack Rompers", "price": 1500, "category": "Kids Clothing", "description": "0–24 months • Snap buttons • Gentle on baby skin", "media": "👶", "badge": "Value Pack"}, {"id": "wg1", "name": "12-Inch 100% Human Hair Bob Wig", "price": 8500, "category": "Wigs", "description": "Silky straight • Natural Black 1B • Pre-plucked middle/side part", "media": "💇🏾‍♀️", "badge": "100% Human Hair"}, {"id": "wg2", "name": "18-Inch Glueless HD Lace Frontal Curly Wig", "price": 12500, "category": "Wigs", "description": "Deep wave Peruvian curls • Elastic band, zero glue needed", "media": "👩🏾‍🦱", "badge": "Glueless HD"}, {"id": "wg3", "name": "22-Inch Bone Straight Closure Wig (5x5)", "price": 14500, "category": "Wigs", "description": "Sleek double-drawn bone straight • Beginner friendly HD closure", "media": "✨", "badge": "VIP Sleek"}, {"id": "wg4", "name": "Kinky Straight Blowout Headband Wig", "price": 4500, "category": "Wigs", "description": "Natural 4C blow-out texture • Throw-on & go in 60 seconds", "media": "💁🏾‍♀️", "badge": "Fast Mover"}, {"id": "bp1", "name": "Vitamin C Glow Serum & Lip Gloss Duo", "price": 1650, "category": "Beauty Products", "description": "Brightening facial serum + non-sticky clear & nude shimmer gloss", "media": "💄", "badge": "Glow Combo"}, {"id": "bp2", "name": "24Hr Vanilla & Berry Body Mist + Lotion Set", "price": 1950, "category": "Beauty Products", "description": "250ml long-lasting fragrance splash + whipped shea body lotion", "media": "🧴", "badge": "Gift Favorite"}, {"id": "bp3", "name": "Matte Setting Spray & Full-Coverage Concealer", "price": 1750, "category": "Beauty Products", "description": "Sweat-proof Nairobi weather finish • Warm Caramel / Espresso shades", "media": "🪞", "badge": "MUA Pick"}, {"id": "bp4", "name": "Turmeric & Kojic Brightening Soap + Scrub", "price": 1350, "category": "Beauty Products", "description": "Even-tone dark spot bar soap + exfoliating sugar body scrub", "media": "🧼", "badge": "Best Seller"}, {"id": "ha1", "name": "Double-Layer Satin Bonnet & 3 Scrunchies (ON SALE)", "price": 650, "category": "Bonnets Sale", "description": "WAS KES 900 • Reversible silk-satin wig & braid protector + 3 jumbo satin scrunchies", "media": "🎀", "badge": "SALE • Save KES 250"}, {"id": "bn2", "name": "Extra-Long Braids & Locs Satin Bonnet (SALE)", "price": 850, "category": "Bonnets Sale", "description": "WAS KES 1,150 • 26-inch jumbo stretch tie-band bonnet for long box braids & locs", "media": "🧕🏾", "badge": "SALE • Save KES 300"}, {"id": "bn3", "name": "Kids Satin Sleep Bonnet & Bow Set (SALE)", "price": 550, "category": "Bonnets Sale", "description": "WAS KES 750 • Gentle elastic band • Protects kids' natural hair & braids overnight", "media": "👧🏾", "badge": "KIDS SALE"}, {"id": "bn4", "name": "3-Pack Satin Bonnet Family Mega Bundle", "price": 1750, "category": "Bonnets Sale", "description": "WAS KES 2,200 • 2 Adult Reversible Bonnets + 1 Kids Satin Bonnet (Mix & match colors)", "media": "🛍️", "badge": "BUNDLE SALE"}, {"id": "ha2", "name": "Kids Grosgrain Bow Headband & Clips (10 Pcs)", "price": 850, "category": "Hair Accessories", "description": "Pastel & bright no-slip alligator clips + matching school/party bows", "media": "👑", "badge": "10-Pc Pack"}, {"id": "ha5", "name": "Kids Cartoon & Glitter Snap Hair Clips (20-Pc Gift Box)", "price": 750, "category": "Hair Accessories", "description": "Cute unicorns, flowers, fruits & stars • Gentle non-pull clips for toddlers & girls", "media": "🦄", "badge": "Kids Favorite"}, {"id": "ha6", "name": "Kids Satin Pom-Pom & Bead Braiding Clips Set (12 Pcs)", "price": 800, "category": "Hair Accessories", "description": "Colorful no-slip barrettes & cute hair ties for school braids & natural puffs", "media": "🌈", "badge": "School & Party"}, {"id": "ha3", "name": "Wig Melt Band, Edge Brush & Wax Stick Kit", "price": 1100, "category": "Hair Accessories", "description": "3-in-1 lace melt elastic band, boar-bristle edge brush & flyaway stick", "media": "🪮", "badge": "Slay Kit"}, {"id": "ha4", "name": "Jumbo Matte Claw Clips & Pearl Pins (6 Pcs)", "price": 750, "category": "Hair Accessories", "description": "Strong-grip neutral claw clips for braids, wigs & natural hair", "media": "🌸", "badge": "Everyday Hit"}]};
+        let storeData = JSON.parse(JSON.stringify(DEFAULT_STORE));
+        try {
+            const saved = localStorage.getItem("glow_haven_online_v9_0707667601");
+            if (saved) storeData = JSON.parse(saved);
+        } catch (e) {}
+
+        let cart = {};
+        let currentCategory = "All";
+
+        function unlockOwnerMode() {
+            const pin = prompt("Enter Owner PIN (Last 4 digits of your Pochi number):");
+            if (pin === OWNER_PIN) {
+                document.getElementById("owner-bar").classList.remove("hidden");
+                showToast("Owner Mode unlocked!");
+            } else if (pin !== null) {
+                showToast("Incorrect PIN.");
+            }
+        }
+
+        function lockOwnerMode() {
+            document.getElementById("owner-bar").classList.add("hidden");
+        }
+
+        function persistStoreData() {
+            try {
+                localStorage.setItem("glow_haven_online_v9_0707667601", JSON.stringify(storeData));
+            } catch (e) {}
+        }
+
+        function formatKES(num) {
+            return "KES " + Number(num).toLocaleString("en-KE");
+        }
+
+        function renderHeaderAndSettings() {
+            document.getElementById("display-shop-name").textContent = storeData.shopName;
+            document.getElementById("display-tagline").textContent = storeData.tagline;
+            document.getElementById("bar-till").textContent = storeData.tillNumber;
+            document.getElementById("banner-till").textContent = storeData.tillNumber;
+            document.getElementById("checkout-till").textContent = storeData.tillNumber;
+
+            document.getElementById("edit-shop-name").value = storeData.shopName;
+            document.getElementById("edit-till").value = storeData.tillNumber;
+            document.getElementById("edit-whatsapp").value = storeData.whatsappNumber;
+            document.getElementById("edit-tagline").value = storeData.tagline;
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const isBonnet = btn.dataset.cat === "Bonnets Sale";
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn bg-boutique text-white px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer";
+                } else if (isBonnet) {
+                    btn.className = "cat-btn bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer";
+                } else {
+                    btn.className = "cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer";
+                }
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("product-grid");
+            let filtered = storeData.products;
+            if (currentCategory === "Hair Accessories") {
+                filtered = storeData.products.filter(p => p.category === "Hair Accessories" || p.category === "Bonnets Sale");
+            } else if (currentCategory !== "All") {
+                filtered = storeData.products.filter(p => p.category === currentCategory);
+            }
+
+            document.getElementById("item-count-label").textContent = `${filtered.length} item(s) ready`;
+
+            grid.innerHTML = filtered.map(prod => {
+                const qty = cart[prod.id] || 0;
+                const isUrl = typeof prod.media === "string" && (prod.media.startsWith("http") || prod.media.startsWith("data:"));
+                const mediaHtml = isUrl
+                    ? `<img src="${prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" class="w-full h-36 object-cover rounded-xl">`
+                    : `<div class="w-full h-36 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-5xl">${prod.media || "🛍️"}</div>`;
+
+                return `
+                    <div class="bg-white rounded-2xl border border-rose-100 p-3.5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="relative mb-3">
+                                ${mediaHtml}
+                                ${prod.badge ? `<span class="absolute top-2 left-2 bg-slate-900/85 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">${prod.badge}</span>` : ""}
+                            </div>
+                            <span class="text-[11px] font-bold text-boutique uppercase tracking-wide">${prod.category}</span>
+                            <h3 class="text-sm font-extrabold text-slate-900 mt-0.5 leading-snug">${prod.name}</h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2">${prod.description}</p>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="text-base font-extrabold text-slate-900">${formatKES(prod.price)}</div>
+                            ${qty === 0
+                                ? `<button onclick="updateQty('${prod.id}', 1)" class="bg-boutique hover:bg-boutique-dark text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer">+ Add</button>`
+                                : `<div class="flex items-center gap-2 bg-rose-50 border border-rose-200 rounded-xl px-2 py-1">
+                                     <button onclick="updateQty('${prod.id}', -1)" class="w-6 h-6 rounded-lg bg-white text-boutique font-extrabold text-sm shadow-sm cursor-pointer">-</button>
+                                     <span class="text-xs font-extrabold text-slate-900 min-w-[16px] text-center">${qty}</span>
+                                     <button onclick="updateQty('${prod.id}', 1)" class="w-6 h-6 rounded-lg bg-boutique text-white font-extrabold text-sm shadow-sm cursor-pointer">+</button>
+                                   </div>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateQty(id, delta) {
+            const next = (cart[id] || 0) + delta;
+            if (next <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = next;
+            }
+            renderProducts();
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cart-items-container");
+            const entries = Object.entries(cart);
+
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">Your bag is empty. Tap <strong>+ Add</strong> on any item above.</p>`;
+            } else {
+                container.innerHTML = entries.map(([id, qty]) => {
+                    const prod = storeData.products.find(p => p.id === id);
+                    if (!prod) return "";
+                    return `
+                        <div class="py-2.5 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-900">${prod.name}</div>
+                                <div class="text-xs text-slate-500">${formatKES(prod.price)} &times; ${qty}</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs sm:text-sm font-extrabold text-slate-900">${formatKES(prod.price * qty)}</span>
+                                <button onclick="updateQty('${id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-xs font-bold cursor-pointer">-</button>
+                                <button onclick="updateQty('${id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-xs font-bold cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+            updateTotals();
+        }
+
+        function getDeliveryDetails() {
+            const selected = document.querySelector('input[name="delivery"]:checked');
+            return {
+                label: selected ? selected.value : "Nairobi CBD Rider Drop-off",
+                fee: selected ? Number(selected.dataset.fee || 0) : 150
+            };
+        }
+
+        function updateTotals() {
+            let subtotal = 0;
+            let totalCount = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const prod = storeData.products.find(p => p.id === id);
+                if (prod) {
+                    subtotal += prod.price * qty;
+                    totalCount += qty;
+                }
+            }
+            const delivery = getDeliveryDetails();
+            const grandTotal = subtotal + (totalCount > 0 ? delivery.fee : 0);
+
+            document.getElementById("subtotal-amount").textContent = formatKES(subtotal);
+            document.getElementById("delivery-amount").textContent = formatKES(totalCount > 0 ? delivery.fee : 0);
+            document.getElementById("total-amount").textContent = formatKES(grandTotal);
+
+            document.getElementById("header-cart-count").textContent = totalCount;
+            document.getElementById("float-count").textContent = totalCount;
+            document.getElementById("float-total").textContent = formatKES(grandTotal);
+
+            const floatBar = document.getElementById("floating-bar");
+            if (totalCount > 0) {
+                floatBar.classList.remove("hidden");
+            } else {
+                floatBar.classList.add("hidden");
+            }
+        }
+
+        function copyTillNumber(btnEl) {
+            const text = storeData.tillNumber;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            } else {
+                const tempInput = document.createElement("input");
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+            }
+
+            if (btnEl) {
+                const orig = btnEl.textContent;
+                btnEl.textContent = "Copied!";
+                setTimeout(() => { btnEl.textContent = orig; }, 2000);
+            }
+            showToast(`Copied Pochi number: ${text}`);
+        }
+
+        function sendWhatsAppOrder() {
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                showToast("Please add at least one item to your bag first.");
+                return;
+            }
+            const name = document.getElementById("cust-name").value.trim() || "Customer";
+            const phone = document.getElementById("cust-phone").value.trim() || "Not provided";
+            const location = document.getElementById("cust-location").value.trim() || "Nairobi";
+            const mpesaCode = document.getElementById("mpesa-code").value.trim().toUpperCase();
+            const delivery = getDeliveryDetails();
+
+            let subtotal = 0;
+            const lines = entries.map(([id, qty], idx) => {
+                const prod = storeData.products.find(p => p.id === id);
+                const lineTotal = prod.price * qty;
+                subtotal += lineTotal;
+                return `${idx + 1}. ${prod.name} (x${qty}) - ${formatKES(lineTotal)}`;
+            });
+
+            const grandTotal = subtotal + delivery.fee;
+            const message = [
+                `*NEW ONLINE ORDER — ${storeData.shopName.toUpperCase()}*`,
+                `--------------------------`,
+                ...lines,
+                `--------------------------`,
+                `*Items Subtotal:* ${formatKES(subtotal)}`,
+                `*Delivery:* ${delivery.label} (${formatKES(delivery.fee)})`,
+                `*TOTAL PAID / DUE:* ${formatKES(grandTotal)}`,
+                `*Pochi la Biashara:* ${storeData.tillNumber}`,
+                mpesaCode ? `*M-Pesa Code:* ${mpesaCode}` : `*Payment Status:* Paying via M-Pesa now`,
+                `--------------------------`,
+                `*Customer:* ${name}`,
+                `*Phone:* ${phone}`,
+                `*Location / Notes:* ${location}`
+            ].join("\n");
+
+            const waPhone = storeData.whatsappNumber.replace(/[^0-9]/g, "");
+            const url = `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement("div");
+            toast.className = "fixed top-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl z-50";
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function toggleOwnerModal() {
+            const modal = document.getElementById("owner-modal");
+            if (modal.classList.contains("hidden")) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                renderOwnerProductList();
+            } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function saveStoreSettings() {
+            storeData.shopName = document.getElementById("edit-shop-name").value.trim() || "Glow Haven";
+            storeData.tillNumber = document.getElementById("edit-till").value.trim() || "0707667601";
+            storeData.whatsappNumber = document.getElementById("edit-whatsapp").value.trim() || "254707667601";
+            storeData.tagline = document.getElementById("edit-tagline").value.trim();
+            persistStoreData();
+            renderHeaderAndSettings();
+            showToast("Store settings saved!");
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById("new-prod-name").value.trim();
+            const price = Number(document.getElementById("new-prod-price").value);
+            const category = document.getElementById("new-prod-cat").value;
+            const media = document.getElementById("new-prod-media").value.trim() || "🛍️";
+            const description = document.getElementById("new-prod-desc").value.trim() || "In stock & ready for delivery";
+
+            if (!name || !price || price <= 0) {
+                showToast("Enter a valid product name and price in KES.");
+                return;
+            }
+
+            storeData.products.unshift({
+                id: "prod_" + Date.now(),
+                name,
+                price,
+                category,
+                description,
+                media,
+                badge: "New"
+            });
+
+            document.getElementById("new-prod-name").value = "";
+            document.getElementById("new-prod-price").value = "";
+            document.getElementById("new-prod-media").value = "";
+            document.getElementById("new-prod-desc").value = "";
+
+            persistStoreData();
+            renderProducts();
+            renderOwnerProductList();
+            showToast("Product added to shop!");
+        }
+
+        function updateProductPrice(id, newPrice) {
+            const prod = storeData.products.find(p => p.id === id);
+            if (prod && Number(newPrice) > 0) {
+                prod.price = Number(newPrice);
+                persistStoreData();
+                renderProducts();
+                renderCart();
+            }
+        }
+
+        function deleteProduct(id) {
+            storeData.products = storeData.products.filter(p => p.id !== id);
+            delete cart[id];
+            persistStoreData();
+            renderProducts();
+            renderCart();
+            renderOwnerProductList();
+        }
+
+        function renderOwnerProductList() {
+            const list = document.getElementById("owner-product-list");
+            list.innerHTML = storeData.products.map(p => `
+                <div class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 text-xs">
+                    <span class="font-bold text-slate-800 truncate flex-1">${p.name}</span>
+                    <input type="number" value="${p.price}" onchange="updateProductPrice('${p.id}', this.value)" class="w-20 px-2 py-1 rounded border border-slate-300 text-right font-bold">
+                    <button onclick="deleteProduct('${p.id}')" class="text-rose-600 font-bold px-2 py-1 hover:bg-rose-50 rounded cursor-pointer">Del</button>
+                </div>
+            `).join("");
+        }
+
+        function downloadShopHtml() {
+            document.getElementById("owner-bar").classList.add("hidden");
+            document.getElementById("owner-modal").classList.add("hidden");
+            document.getElementById("owner-modal").classList.remove("flex");
+            const serialized = JSON.stringify(storeData);
+            let html = document.documentElement.outerHTML;
+            html = html.replace(
+                /const DEFAULT_STORE = [\s\S]*?;\s*let storeData =/,
+                `const DEFAULT_STORE = ${serialized};
+        let storeData =`
+            );
+            const blob = new Blob(["<!DOCTYPE html>
+" + html], { type: "text/html" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            document.getElementById("owner-bar").classList.remove("hidden");
+            showToast("Downloaded updated index.html!");
+        }
+
+        window.onload = function () {
+            renderHeaderAndSettings();
+            renderProducts();
+            renderCart();
+        };
+    </script>
+</body>
+</html>
