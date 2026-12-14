@@ -877,8 +877,9 @@
             grid.innerHTML = filtered.map(prod => {
                 const qty = cart[prod.id] || 0;
                 const isUrl = typeof prod.media === "string" && /^(https?:|data:|assets\/)/i.test(prod.media);
+                const mediaIsBraidPhoto = typeof prod.media === "string" && prod.media.includes("braids.jpg");
                 const mediaHtml = isUrl
-                    ? `<img src="${prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" class="w-full h-36 object-cover rounded-xl">`
+                    ? `<img src="${prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
                     : `<div class="w-full h-36 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-5xl">${prod.media || "🛍️"}</div>`;
 
                 return `
