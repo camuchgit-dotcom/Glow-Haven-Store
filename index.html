@@ -355,13 +355,23 @@
             storeData.products.unshift({
                 id: "avis-braids",
                 name: "Avis Braids",
-                price: 85,
+                price: 100,
                 category: "Braids",
-                description: "KES 85 per piece • Available colors: 1, 1B, 2, 4 & Ombre",
+                description: "KES 100 per piece • Shades: 1 Jet Black, 1B Off-Black, 2 Darkest Brown, 4 Medium Brown, 30 Light Auburn, 33 Dark Auburn, 350 Ginger, 613 Platinum Blonde, Burgundy, Wine, Pink, Purple, Blue, Green, Red, Silver/Grey, Blonde, Ombre & Mixed Ombre",
                 media: "🧶",
-                badge: "Available in 5 Colors"
+                badge: "Many Shades Available"
             });
             persistStoreData();
+        } else {
+            const avisBraids = storeData.products.find(p => p.id === "avis-braids");
+            if (avisBraids) {
+                avisBraids.name = "Avis Braids";
+                avisBraids.price = 100;
+                avisBraids.category = "Braids";
+                avisBraids.description = "KES 100 per piece • Shades: 1 Jet Black, 1B Off-Black, 2 Darkest Brown, 4 Medium Brown, 30 Light Auburn, 33 Dark Auburn, 350 Ginger, 613 Platinum Blonde, Burgundy, Wine, Pink, Purple, Blue, Green, Red, Silver/Grey, Blonde, Ombre & Mixed Ombre";
+                avisBraids.badge = "Many Shades Available";
+                persistStoreData();
+            }
         }
 
         let cart = {};
