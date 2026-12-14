@@ -835,6 +835,10 @@
             curlyLaceWig.price = 18500;
             curlyLaceWig.media = "assets/curly-lace-frontal-wig.jpg?v=1";
         }
+        const boneStraightClosureWig = storeData.products.find(product => product.id === "wg3");
+        if (boneStraightClosureWig) {
+            boneStraightClosureWig.media = "assets/bone-straight-closure-wig.jpg?v=1";
+        }
         persistStoreData();
 
         let cart = {};
@@ -913,8 +917,9 @@
                 const mediaIsBabyRompers = prod.id === "kc4";
                 const mediaIsBobWig = prod.id === "wg1";
                 const mediaIsCurlyLaceWig = prod.id === "wg2";
+                const mediaIsBoneStraightClosureWig = prod.id === "wg3";
                 const mediaHtml = isUrl
-                    ? `<img src="${mediaIsKidsJogger ? "assets/kids-jogger.jpg?v=3" : mediaIsGirlsTulleDress ? "assets/girls-tulle-dress.jpeg?v=1" : mediaIsKidsDenimSet ? "assets/kids-denim-duo.png?v=1" : mediaIsBabyRompers ? "assets/baby-rompers-3pack.png?v=1" : mediaIsBobWig ? "assets/human-hair-bob-wig.jpg?v=1" : mediaIsCurlyLaceWig ? "assets/curly-lace-frontal-wig.jpg?v=1" : prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:320px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsGirlsTulleDress || mediaIsKidsDenimSet || mediaIsBabyRompers || mediaIsBobWig || mediaIsCurlyLaceWig ? 'style="width:100%;height:280px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
+                    ? `<img src="${mediaIsKidsJogger ? "assets/kids-jogger.jpg?v=3" : mediaIsGirlsTulleDress ? "assets/girls-tulle-dress.jpeg?v=1" : mediaIsKidsDenimSet ? "assets/kids-denim-duo.png?v=1" : mediaIsBabyRompers ? "assets/baby-rompers-3pack.png?v=1" : mediaIsBobWig ? "assets/human-hair-bob-wig.jpg?v=1" : mediaIsCurlyLaceWig ? "assets/curly-lace-frontal-wig.jpg?v=1" : prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:320px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsGirlsTulleDress || mediaIsKidsDenimSet || mediaIsBabyRompers || mediaIsBobWig || mediaIsCurlyLaceWig || mediaIsBoneStraightClosureWig ? 'style="width:100%;height:280px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
                     : `<div class="w-full h-36 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-5xl">${prod.media || "🛍️"}</div>`;
 
                 return `
