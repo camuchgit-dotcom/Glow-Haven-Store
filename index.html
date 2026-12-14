@@ -89,6 +89,11 @@
             <button onclick="filterCategory('Bonnets &amp; Shower Caps')" data-cat="Bonnets &amp; Shower Caps" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Bonnets &amp; Shower Caps</button>
             <button onclick="filterCategory('Audio')" data-cat="Audio" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Headphones &amp; Earphones</button>
             <button onclick="filterCategory('Jewelry')" data-cat="Jewelry" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Jewelry</button>
+            <button onclick="filterCategory('Christmas Accessories')" data-cat="Christmas Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Christmas</button>
+            <button onclick="filterCategory('Wedding Accessories')" data-cat="Wedding Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Wedding</button>
+            <button onclick="filterCategory('Birthday Accessories')" data-cat="Birthday Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Birthday</button>
+            <button onclick="filterCategory('School Bags')" data-cat="School Bags" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">School Bags</button>
+            <button onclick="filterCategory('Umbrellas')" data-cat="Umbrellas" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Umbrellas</button>
             <button onclick="filterCategory('Bonnets Sale')" data-cat="Bonnets Sale" class="cat-btn bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer">🔥 Bonnets Sale</button>
             <span class="pr-3 shrink-0"></span>
         </div>
@@ -333,6 +338,11 @@
                         <option value="Bonnets &amp; Shower Caps">Bonnets &amp; Shower Caps</option>
                         <option value="Audio">Headphones &amp; Earphones</option>
                         <option value="Jewelry">Jewelry</option>
+                        <option value="Christmas Accessories">Christmas Accessories</option>
+                        <option value="Wedding Accessories">Wedding Accessories</option>
+                        <option value="Birthday Accessories">Birthday Accessories</option>
+                        <option value="School Bags">School Bags</option>
+                        <option value="Umbrellas">Umbrellas</option>
                         <option value="Bonnets Sale">Bonnets Sale</option>
                     </select>
                     <input type="text" id="new-prod-media" placeholder="Emoji or Image URL (e.g. 🧶)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
@@ -728,6 +738,56 @@
             }
         });
 
+        const seasonalAndSchoolProducts = [
+            { id: "christmas-led-lights", name: "Christmas LED String Lights", category: "Christmas Accessories", cost: 250, description: "Warm or multicolor battery/USB lights • Indoor decoration" },
+            { id: "christmas-santa-hat", name: "Santa Hat", category: "Christmas Accessories", cost: 180, description: "Soft festive hat • Adult and kids sizes" },
+            { id: "christmas-baubles", name: "Christmas Baubles Set", category: "Christmas Accessories", cost: 350, description: "Shatter-resistant tree ornaments • Assorted colors • 12-piece set" },
+            { id: "christmas-gift-wrap", name: "Gift-Wrap & Ribbon Set", category: "Christmas Accessories", cost: 250, description: "Seasonal gift wrap, ribbon and tags • Multi-piece set" },
+            { id: "christmas-headband", name: "Reindeer Christmas Headband", category: "Christmas Accessories", cost: 220, description: "Festive lightweight headband • Adult and kids styles" },
+            { id: "wedding-bridal-veil", name: "Bridal Veil", category: "Wedding Accessories", cost: 650, description: "Light tulle veil • Short and cathedral lengths • Ivory or white" },
+            { id: "wedding-tiara", name: "Bridal Tiara & Hair Comb", category: "Wedding Accessories", cost: 500, description: "Crystal-look bridal headpiece • Comb or adjustable band" },
+            { id: "wedding-jewelry-set", name: "Wedding Jewelry Set", category: "Wedding Accessories", cost: 700, description: "Matching necklace and earrings • Silver, gold or pearl-look finish" },
+            { id: "wedding-garter", name: "Bridal Garter Set", category: "Wedding Accessories", cost: 300, description: "Stretch lace garter • One-size fit • Gift-ready pair" },
+            { id: "wedding-clutch", name: "Bridal Evening Clutch", category: "Wedding Accessories", cost: 800, description: "Compact occasion bag • Gold or silver tone • Chain strap" },
+            { id: "birthday-balloon-set", name: "Birthday Balloon Set", category: "Birthday Accessories", cost: 300, description: "Assorted latex and foil balloons • Color themes available" },
+            { id: "birthday-banner", name: "Birthday Banner & Bunting", category: "Birthday Accessories", cost: 250, description: "Reusable party banner • Multiple color themes" },
+            { id: "birthday-party-hats", name: "Party Hats & Blowouts Set", category: "Birthday Accessories", cost: 200, description: "Table-ready party pack • Assorted colors • 10-piece set" },
+            { id: "birthday-candles", name: "Birthday Cake Candle Set", category: "Birthday Accessories", cost: 180, description: "Number candles and decorative toppers • Assorted styles" },
+            { id: "birthday-sash-crown", name: "Birthday Sash & Crown Set", category: "Birthday Accessories", cost: 300, description: "Celebration sash with matching crown • Adult and kids options" },
+            { id: "school-backpack-basic", name: "Everyday School Backpack", category: "School Bags", cost: 850, description: "Lightweight school backpack • Multiple compartments • Primary sizes" },
+            { id: "school-backpack-premium", name: "Reinforced School Backpack", category: "School Bags", cost: 1500, description: "Padded straps and reinforced base • Large capacity • Upper primary" },
+            { id: "school-kids-backpack", name: "Kids Character Backpack", category: "School Bags", cost: 700, description: "Lightweight mini backpack • Preschool and lower primary" },
+            { id: "school-lunch-bag", name: "Insulated School Lunch Bag", category: "School Bags", cost: 450, description: "Wipe-clean thermal lining • Kids and school size" },
+            { id: "school-pencil-case", name: "School Pencil Case", category: "School Bags", cost: 250, description: "Zippered stationery pouch • Assorted colors and prints" },
+            { id: "umbrella-compact", name: "Compact Folding Umbrella", category: "Umbrellas", cost: 500, description: "Portable fold-away design • Includes sleeve • Assorted colors" },
+            { id: "umbrella-kids", name: "Kids Dome Umbrella", category: "Umbrellas", cost: 450, description: "Lightweight child-size umbrella • Easy-grip handle • Fun prints" },
+            { id: "umbrella-auto", name: "Auto-Open Umbrella", category: "Umbrellas", cost: 800, description: "One-touch opening • Wind-resistant frame • Adult size" },
+            { id: "umbrella-large", name: "Large Golf / Family Umbrella", category: "Umbrellas", cost: 1100, description: "Wide canopy • Strong frame • Comfortable curved handle" },
+            { id: "umbrella-windproof", name: "Windproof Double-Canopy Umbrella", category: "Umbrellas", cost: 1300, description: "Reinforced vented canopy • Auto open and close • Adult size" }
+        ];
+        const seasonalPhotos = {
+            "Christmas Accessories": "assets/christmas.svg",
+            "Wedding Accessories": "assets/wedding.svg",
+            "Birthday Accessories": "assets/birthday.svg",
+            "School Bags": "assets/school-bags.svg",
+            "Umbrellas": "assets/umbrellas.svg"
+        };
+        seasonalAndSchoolProducts.forEach(item => {
+            const retailPrice = Math.ceil((item.cost / 0.60) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === item.id);
+            const product = {
+                id: item.id,
+                name: item.name,
+                price: retailPrice,
+                category: item.category,
+                description: item.description,
+                media: seasonalPhotos[item.category],
+                badge: "Fair Price • 40% Margin Target"
+            };
+            if (existing) Object.assign(existing, product);
+            else storeData.products.push(product);
+        });
+
         const categoryPhotos = {
             "Braids": "assets/hair.svg",
             "Wigs": "assets/wigs.svg",
@@ -738,7 +798,8 @@
             "Hair Accessories": "assets/hair.svg",
             "Bonnets Sale": "assets/bonnets.svg",
             "Audio": "assets/audio.svg",
-            "Jewelry": "assets/jewelry.svg"
+            "Jewelry": "assets/jewelry.svg",
+            ...seasonalPhotos
         };
         storeData.products.forEach(product => {
             if (categoryPhotos[product.category]) {
