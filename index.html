@@ -814,6 +814,11 @@
         if (kidsDenimSet) kidsDenimSet.media = "assets/kids-denim-duo.png?v=1";
         const babyRompers = storeData.products.find(product => product.id === "kc4");
         if (babyRompers) babyRompers.media = "assets/baby-rompers-3pack.png?v=1";
+        const bobWig = storeData.products.find(product => product.id === "wg1");
+        if (bobWig) {
+            bobWig.price = 11000;
+            bobWig.media = "assets/human-hair-bob-wig.jpg?v=1";
+        }
         persistStoreData();
 
         let cart = {};
@@ -890,8 +895,9 @@
                 const mediaIsGirlsTulleDress = prod.id === "kc2";
                 const mediaIsKidsDenimSet = prod.id === "kc3";
                 const mediaIsBabyRompers = prod.id === "kc4";
+                const mediaIsBobWig = prod.id === "wg1";
                 const mediaHtml = isUrl
-                    ? `<img src="${mediaIsKidsJogger ? "assets/kids-jogger.jpg?v=3" : mediaIsGirlsTulleDress ? "assets/girls-tulle-dress.jpeg?v=1" : mediaIsKidsDenimSet ? "assets/kids-denim-duo.png?v=1" : mediaIsBabyRompers ? "assets/baby-rompers-3pack.png?v=1" : prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:320px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsGirlsTulleDress || mediaIsKidsDenimSet || mediaIsBabyRompers ? 'style="width:100%;height:280px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
+                    ? `<img src="${mediaIsKidsJogger ? "assets/kids-jogger.jpg?v=3" : mediaIsGirlsTulleDress ? "assets/girls-tulle-dress.jpeg?v=1" : mediaIsKidsDenimSet ? "assets/kids-denim-duo.png?v=1" : mediaIsBabyRompers ? "assets/baby-rompers-3pack.png?v=1" : mediaIsBobWig ? "assets/human-hair-bob-wig.jpg?v=1" : prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:320px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsGirlsTulleDress || mediaIsKidsDenimSet || mediaIsBabyRompers || mediaIsBobWig ? 'style="width:100%;height:280px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
                     : `<div class="w-full h-36 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-5xl">${prod.media || "🛍️"}</div>`;
 
                 return `
