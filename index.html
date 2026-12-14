@@ -108,7 +108,7 @@
         <!-- Product Grid -->
         <section>
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-lg font-extrabold text-slate-900">Available for Same-Day Dispatch</h2>
+                <h2 class="text-lg font-extrabold text-slate-900">In Stock — Pay First, Dispatch After Verification</h2>
                 <span id="item-count-label" class="text-xs text-slate-500 font-medium">28 item(s) ready</span>
             </div>
             <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -117,7 +117,7 @@
         <!-- Checkout & M-Pesa Payment Section -->
         <section id="checkout-section" class="mt-8 bg-white rounded-3xl border border-rose-100 shadow-lg p-5 sm:p-6">
             <h2 class="text-xl font-extrabold text-slate-900 mb-1">Your Shopping Bag &amp; M-Pesa Checkout</h2>
-            <p class="text-xs text-slate-500 mb-4">1. Confirm your items &amp; delivery • 2. Pay via M-Pesa Pochi • 3. Send order to WhatsApp</p>
+            <p class="text-xs text-slate-500 mb-4">1. Confirm your items &amp; delivery • 2. Pay via M-Pesa Pochi • 3. Send payment code on WhatsApp • 4. Dispatch after payment verification</p>
 
             <!-- Cart Items -->
             <div id="cart-items-container" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl p-3 bg-slate-50/60 mb-4">
@@ -198,7 +198,7 @@
                         </div>
                     </div>
                     <div class="mt-3">
-                        <label class="block text-[11px] font-bold text-mpesa-dark mb-1">Paste M-Pesa Confirmation Code (Optional)</label>
+                        <label class="block text-[11px] font-bold text-mpesa-dark mb-1">M-Pesa Confirmation Code (Required)</label>
                         <input type="text" id="mpesa-code" placeholder="e.g. QK94H72X1P" class="w-full px-3 py-2 rounded-xl border border-mpesa/40 bg-white text-xs uppercase font-mono focus:outline-none">
                     </div>
                 </div>
@@ -847,8 +847,18 @@
                 showToast("Please add at least one item to your bag first.");
                 return;
             }
-            const name = document.getElementById("cust-name").value.trim() || "Customer";
-            const phone = document.getElementById("cust-phone").value.trim() || "Not provided";
+            const name = document.getElementById("cust-name").value.trim();
+            const phone = document.getElementById("cust-phone").value.trim();
+            if (!name) {
+                showToast("Please enter your name.");
+                document.getElementById("cust-name").focus();
+                return;
+            }
+            if (!phone) {
+                showToast("Please enter your phone / WhatsApp number.");
+                document.getElementById("cust-phone").focus();
+                return;
+            }
             const location = document.getElementById("cust-location").value.trim();
             if (!location) {
                 showToast("Please enter the delivery town, county or parcel location.");
@@ -856,6 +866,11 @@
                 return;
             }
             const mpesaCode = document.getElementById("mpesa-code").value.trim().toUpperCase();
+            if (!mpesaCode) {
+                showToast("Payment required: enter the M-Pesa confirmation code before placing the order.");
+                document.getElementById("mpesa-code").focus();
+                return;
+            }
             const delivery = getDeliveryDetails();
 
             let subtotal = 0;
@@ -876,7 +891,9 @@
                 `*Delivery:* ${delivery.fee === 0 ? `${delivery.label} (location-based quote)` : `${delivery.label} (${formatKES(delivery.fee)})`}`,
                 `*TOTAL / Delivery Quote:* ${delivery.fee === 0 ? "Items due now; delivery quoted separately" : formatKES(grandTotal)}`,
                 `*Pochi la Biashara:* ${storeData.tillNumber}`,
-                mpesaCode ? `*M-Pesa Code:* ${mpesaCode}` : `*Payment Status:* Paying via M-Pesa now`,
+                `*M-Pesa Code:* ${mpesaCode}`,
+                `*Payment Status:* Paid — pending verification`,
+                `*Dispatch:* After payment and delivery details are verified`,
                 `--------------------------`,
                 `*Customer:* ${name}`,
                 `*Phone:* ${phone}`,
