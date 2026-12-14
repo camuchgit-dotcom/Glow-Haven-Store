@@ -351,6 +351,19 @@
             if (saved) storeData = JSON.parse(saved);
         } catch (e) {}
 
+        if (!storeData.products.some(p => p.id === "avis-braids")) {
+            storeData.products.unshift({
+                id: "avis-braids",
+                name: "Avis Braids",
+                price: 85,
+                category: "Braids",
+                description: "KES 85 per piece • Available colors: 1, 1B, 2, 4 & Ombre",
+                media: "🧶",
+                badge: "Available in 5 Colors"
+            });
+            persistStoreData();
+        }
+
         let cart = {};
         let currentCategory = "All";
 
