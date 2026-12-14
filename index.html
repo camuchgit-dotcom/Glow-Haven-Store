@@ -86,6 +86,7 @@
             <button onclick="filterCategory('Beauty Products')" data-cat="Beauty Products" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Beauty Products</button>
             <button onclick="filterCategory('Shopping Bags')" data-cat="Shopping Bags" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Shopping Bags</button>
             <button onclick="filterCategory('Hair Accessories')" data-cat="Hair Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Hair Accessories</button>
+            <button onclick="filterCategory('Bonnets &amp; Shower Caps')" data-cat="Bonnets &amp; Shower Caps" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Bonnets &amp; Shower Caps</button>
             <button onclick="filterCategory('Bonnets Sale')" data-cat="Bonnets Sale" class="cat-btn bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer">🔥 Bonnets Sale</button>
             <span class="pr-3 shrink-0"></span>
         </div>
@@ -327,6 +328,7 @@
                         <option value="Beauty Products">Beauty Products</option>
                         <option value="Shopping Bags">Shopping Bags</option>
                         <option value="Hair Accessories">Hair Accessories</option>
+                        <option value="Bonnets &amp; Shower Caps">Bonnets &amp; Shower Caps</option>
                         <option value="Bonnets Sale">Bonnets Sale</option>
                     </select>
                     <input type="text" id="new-prod-media" placeholder="Emoji or Image URL (e.g. 🧶)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
@@ -593,6 +595,50 @@
                 existing.description = `${item.description} • Sizes: ${item.sizes}`;
                 existing.media = bagPhoto;
                 existing.badge = "Eco & Practical";
+            }
+        });
+        persistStoreData();
+
+        const bonnetPhoto = "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80";
+        const bonnetAndShowerCaps = [
+            { id: "bonnet-satin-standard", name: "Standard Satin Sleep Bonnet", cost: 260, sizes: "Adult / Large", description: "Smooth satin lining • Elastic band • Protection from dryness and frizz" },
+            { id: "bonnet-satin-reversible", name: "Reversible Satin Bonnet", cost: 380, sizes: "Adult / Jumbo", description: "Two satin colors in one • Adjustable tie • Reusable and gentle" },
+            { id: "bonnet-silk", name: "Pure-Look Silk Bonnet", cost: 520, sizes: "Adult / Jumbo", description: "Luxurious soft bonnet • Wide comfort band • Natural and relaxed hair" },
+            { id: "bonnet-extra-long", name: "Extra-Long Braids Bonnet", cost: 500, sizes: "Extra Long / Jumbo", description: "Deep and extended crown • Extra room for braids, locs and twists" },
+            { id: "bonnet-kids", name: "Kids Satin Sleep Bonnet", cost: 260, sizes: "2–10 years", description: "Soft elastic, lightweight satin and bow options • Protects kids' hair" },
+            { id: "bonnet-tie-band", name: "Adjustable Tie-Band Bonnet", cost: 420, sizes: "Adult / Adjustable", description: "Non-slip stretch ties • Comfortable overnight fit • All hair lengths" },
+            { id: "bonnet-double-layer", name: "Double-Layer Satin Bonnet", cost: 480, sizes: "Adult / Jumbo", description: "Satin outside and inside • Extra moisture protection • Deep fit" },
+            { id: "bonnet-scrunchie", name: "Satin Scrunchie Bonnet", cost: 360, sizes: "Adult / Large", description: "Gathered scrunchie edge • Gentle hold • Less pressure on hairline" },
+            { id: "bonnet-duo", name: "2-Piece Reversible Bonnet Set", cost: 700, sizes: "Adult / 2 Bonnets", description: "Two reversible satin bonnets • Travel and wash-day set" },
+            { id: "bonnet-curly-hair", name: "Curly-Hair Satin Bonnet", cost: 390, sizes: "Adult / Jumbo", description: "Roomy crown for curls • Breathable satin lining • Frizz control" },
+            { id: "shower-cap-plastic", name: "Reusable Plastic Shower Cap", cost: 180, sizes: "Adult / Large", description: "Waterproof lining • Elastic rim • Wash-and-reuse design" },
+            { id: "shower-cap-satin", name: "Satin-Lined Shower Cap", cost: 380, sizes: "Adult / Jumbo", description: "Waterproof outer shell • Satin protection inside • Braids and curls" },
+            { id: "shower-cap-reversible", name: "Reversible Shower Cap", cost: 420, sizes: "Adult / Adjustable", description: "Two styles in one • Waterproof • Tie or elastic closure" },
+            { id: "shower-cap-lace", name: "Printed Lace Shower Cap", cost: 320, sizes: "Adult / Large", description: "Reusable waterproof printed cap • Lace-edge fashion style" },
+            { id: "shower-cap-extra-large", name: "Extra-Large Shower Cap", cost: 450, sizes: "XL / Jumbo", description: "Deep waterproof cap • Locs, braids and long protective styles" },
+            { id: "shower-cap-kids", name: "Kids Waterproof Shower Cap", cost: 220, sizes: "2–10 years", description: "Soft adjustable rim • Fun colors • Bath and swim protection" },
+            { id: "shower-cap-thermal", name: "Deep-Conditioning Thermal Cap", cost: 520, sizes: "Adult / Adjustable", description: "Heat-retaining conditioning cap • Microwaveable or reusable thermal insert" }
+        ];
+        bonnetAndShowerCaps.forEach(item => {
+            const retailPrice = Math.ceil((item.cost / 0.50) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === item.id);
+            if (!existing) {
+                storeData.products.push({
+                    id: item.id,
+                    name: item.name,
+                    price: retailPrice,
+                    category: "Bonnets & Shower Caps",
+                    description: `${item.description} • Sizes: ${item.sizes}`,
+                    media: bonnetPhoto,
+                    badge: "50% Profit Target"
+                });
+            } else {
+                existing.name = item.name;
+                existing.price = retailPrice;
+                existing.category = "Bonnets & Shower Caps";
+                existing.description = `${item.description} • Sizes: ${item.sizes}`;
+                existing.media = bonnetPhoto;
+                existing.badge = "50% Profit Target";
             }
         });
         persistStoreData();
