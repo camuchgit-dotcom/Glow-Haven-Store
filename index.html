@@ -456,6 +456,43 @@
         });
         persistStoreData();
 
+        const kidsPhoto = "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80";
+        const kidsClothing = [
+            { id: "kids-cotton-set", name: "Kids Cotton 2-Piece Set", cost: 780, sizes: "2–8 years", description: "Soft breathable cotton top and trousers • Unisex colors" },
+            { id: "kids-princess-dress", name: "Girls Princess Tulle Dress", cost: 1050, sizes: "1–7 years", description: "Party, birthday and church-ready tulle dress • Blush, lilac and red" },
+            { id: "kids-denim-set", name: "Kids Denim Jacket & Tee Set", cost: 1350, sizes: "3–10 years", description: "Trendy denim jacket with cotton inner tee • Blue, black and washed grey" },
+            { id: "kids-rompers", name: "Baby Cotton Rompers 3-Pack", cost: 900, sizes: "0–24 months", description: "Soft snap-button rompers • 3-pack • Gentle everyday cotton" },
+            { id: "kids-school-hoodie", name: "Kids School Hoodie", cost: 720, sizes: "4–12 years", description: "Warm fleece hoodie • School, travel and weekend wear" },
+            { id: "kids-pajama-set", name: "Kids Cartoon Pajama Set", cost: 850, sizes: "2–10 years", description: "Soft printed 2-piece pajama set • Boys and girls designs" },
+            { id: "kids-sports-set", name: "Kids Sports Tracksuit", cost: 950, sizes: "4–12 years", description: "Lightweight jogger tracksuit • Outdoor play and PE" },
+            { id: "kids-skirt-top", name: "Girls Skirt and Top Set", cost: 680, sizes: "2–8 years", description: "Cotton-mix coordinating set • Casual and party styles" },
+            { id: "kids-shorts-set", name: "Kids Shorts and T-Shirt Set", cost: 550, sizes: "2–10 years", description: "Everyday breathable 2-piece set • Multiple colors" },
+            { id: "kids-baby-gown", name: "Baby Newborn Cotton Gown", cost: 450, sizes: "0–6 months", description: "Soft long-sleeve newborn gown • Neutral and pastel shades" }
+        ];
+        kidsClothing.forEach(item => {
+            const retailPrice = Math.ceil((item.cost / 0.60) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === item.id);
+            if (!existing) {
+                storeData.products.push({
+                    id: item.id,
+                    name: item.name,
+                    price: retailPrice,
+                    category: "Kids Clothing",
+                    description: `${item.description} • Sizes: ${item.sizes}`,
+                    media: kidsPhoto,
+                    badge: "40% Profit Target"
+                });
+            } else {
+                existing.name = item.name;
+                existing.price = retailPrice;
+                existing.category = "Kids Clothing";
+                existing.description = `${item.description} • Sizes: ${item.sizes}`;
+                existing.media = kidsPhoto;
+                existing.badge = "40% Profit Target";
+            }
+        });
+        persistStoreData();
+
         let cart = {};
         let currentCategory = "All";
 
