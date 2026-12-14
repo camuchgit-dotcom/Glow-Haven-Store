@@ -588,6 +588,17 @@
         });
         persistStoreData();
 
+        const vitaminLipGlossDuo = storeData.products.find(p => p.id === "bp1");
+        if (vitaminLipGlossDuo) {
+            vitaminLipGlossDuo.name = "Vitamin C Glow Serum & Lip Gloss Duo";
+            vitaminLipGlossDuo.price = 2500;
+            vitaminLipGlossDuo.category = "Beauty Products";
+            vitaminLipGlossDuo.description = "Brightening Vitamin C facial serum + non-sticky lip gloss duo";
+            vitaminLipGlossDuo.media = "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80";
+            vitaminLipGlossDuo.badge = "Glow Combo";
+            persistStoreData();
+        }
+
         const bagPhoto = "assets/bags.svg";
         const shoppingBags = [
             { id: "bag-foldable-tote", name: "Foldable Reusable Shopping Tote", cost: 180, sizes: "Small / Medium / Large", description: "Lightweight reusable tote • Folds flat • Grocery and everyday use" },
