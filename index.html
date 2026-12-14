@@ -882,7 +882,7 @@
                 const mediaIsBraidPhoto = typeof prod.media === "string" && prod.media.includes("braids.jpg");
                 const mediaIsKidsJogger = prod.id === "kc1";
                 const mediaHtml = isUrl
-                    ? `<img src="${prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:280px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
+                    ? `<img src="${mediaIsKidsJogger ? "assets/kids-jogger.jpg?v=3" : prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:320px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
                     : `<div class="w-full h-36 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-5xl">${prod.media || "🛍️"}</div>`;
 
                 return `
