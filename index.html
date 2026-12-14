@@ -84,6 +84,7 @@
             <button onclick="filterCategory('Wigs')" data-cat="Wigs" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Wigs</button>
             <button onclick="filterCategory('Kids Clothing')" data-cat="Kids Clothing" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Kids Clothing</button>
             <button onclick="filterCategory('Beauty Products')" data-cat="Beauty Products" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Beauty Products</button>
+            <button onclick="filterCategory('Shopping Bags')" data-cat="Shopping Bags" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Shopping Bags</button>
             <button onclick="filterCategory('Hair Accessories')" data-cat="Hair Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Hair Accessories</button>
             <button onclick="filterCategory('Bonnets Sale')" data-cat="Bonnets Sale" class="cat-btn bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer">🔥 Bonnets Sale</button>
             <span class="pr-3 shrink-0"></span>
@@ -324,6 +325,7 @@
                         <option value="Wigs">Wigs</option>
                         <option value="Kids Clothing">Kids Clothing</option>
                         <option value="Beauty Products">Beauty Products</option>
+                        <option value="Shopping Bags">Shopping Bags</option>
                         <option value="Hair Accessories">Hair Accessories</option>
                         <option value="Bonnets Sale">Bonnets Sale</option>
                     </select>
@@ -554,6 +556,43 @@
                 existing.description = item.description;
                 existing.media = beautyPhoto;
                 existing.badge = "Fast-Selling";
+            }
+        });
+        persistStoreData();
+
+        const bagPhoto = "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80";
+        const shoppingBags = [
+            { id: "bag-foldable-tote", name: "Foldable Reusable Shopping Tote", cost: 180, sizes: "Small / Medium / Large", description: "Lightweight reusable tote • Folds flat • Grocery and everyday use" },
+            { id: "bag-heavy-canvas", name: "Heavy-Duty Canvas Shopping Bag", cost: 450, sizes: "Medium / Large", description: "Strong canvas bag • Reinforced handles • Market and grocery use" },
+            { id: "bag-jute", name: "Natural Jute Shopping Bag", cost: 600, sizes: "Medium / Large", description: "Eco-style jute bag • Lined interior • Gift and market use" },
+            { id: "bag-insulated", name: "Insulated Grocery Tote", cost: 700, sizes: "Medium / Large", description: "Thermal lining for cold groceries • Zip closure • Reusable" },
+            { id: "bag-nylon-foldable", name: "Nylon Foldable Grocery Bag", cost: 150, sizes: "Compact / Large", description: "Water-resistant nylon • Packs into attached pouch" },
+            { id: "bag-cotton-net", name: "Cotton Net Shopping Bag", cost: 200, sizes: "Small / Medium", description: "Stretch mesh bag • Produce, fruit and vegetable use" },
+            { id: "bag-backpack-tote", name: "Backpack Shopping Tote", cost: 850, sizes: "Medium / Large", description: "Convertible tote and backpack • Strong straps • Travel ready" },
+            { id: "bag-plastic-reusable", name: "Reusable Plastic Shopping Bag", cost: 120, sizes: "Small / Medium / Large", description: "Washable reusable carrier • Strong handles • Everyday use" },
+            { id: "bag-printed-gift", name: "Printed Gift Shopping Bag", cost: 220, sizes: "Small / Medium / Large", description: "Fashion-print reusable gift bag • Multiple colors" },
+            { id: "bag-wheel-trolley", name: "Wheeled Shopping Trolley Bag", cost: 1500, sizes: "Standard", description: "Collapsible trolley bag • Large capacity • Easy market transport" }
+        ];
+        shoppingBags.forEach(item => {
+            const retailPrice = Math.ceil((item.cost / 0.60) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === item.id);
+            if (!existing) {
+                storeData.products.push({
+                    id: item.id,
+                    name: item.name,
+                    price: retailPrice,
+                    category: "Shopping Bags",
+                    description: `${item.description} • Sizes: ${item.sizes}`,
+                    media: bagPhoto,
+                    badge: "Eco & Practical"
+                });
+            } else {
+                existing.name = item.name;
+                existing.price = retailPrice;
+                existing.category = "Shopping Bags";
+                existing.description = `${item.description} • Sizes: ${item.sizes}`;
+                existing.media = bagPhoto;
+                existing.badge = "Eco & Practical";
             }
         });
         persistStoreData();
