@@ -87,6 +87,7 @@
             <button onclick="filterCategory('Shopping Bags')" data-cat="Shopping Bags" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Shopping Bags</button>
             <button onclick="filterCategory('Hair Accessories')" data-cat="Hair Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Hair Accessories</button>
             <button onclick="filterCategory('Bonnets &amp; Shower Caps')" data-cat="Bonnets &amp; Shower Caps" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Bonnets &amp; Shower Caps</button>
+            <button onclick="filterCategory('Audio')" data-cat="Audio" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Headphones &amp; Earphones</button>
             <button onclick="filterCategory('Bonnets Sale')" data-cat="Bonnets Sale" class="cat-btn bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer">🔥 Bonnets Sale</button>
             <span class="pr-3 shrink-0"></span>
         </div>
@@ -329,6 +330,7 @@
                         <option value="Shopping Bags">Shopping Bags</option>
                         <option value="Hair Accessories">Hair Accessories</option>
                         <option value="Bonnets &amp; Shower Caps">Bonnets &amp; Shower Caps</option>
+                        <option value="Audio">Headphones &amp; Earphones</option>
                         <option value="Bonnets Sale">Bonnets Sale</option>
                     </select>
                     <input type="text" id="new-prod-media" placeholder="Emoji or Image URL (e.g. 🧶)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
@@ -639,6 +641,48 @@
                 existing.description = `${item.description} • Sizes: ${item.sizes}`;
                 existing.media = bonnetPhoto;
                 existing.badge = "50% Profit Target";
+            }
+        });
+        persistStoreData();
+
+        const audioPhoto = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80";
+        const audioProducts = [
+            { id: "audio-wired-earphones", name: "Wired 3.5mm Earphones", cost: 300, description: "Clear sound • Built-in mic • 3.5mm • Black and white" },
+            { id: "audio-usb-c-earphones", name: "USB-C Wired Earphones", cost: 450, description: "USB-C digital audio • Built-in mic • Compatible with USB-C phones" },
+            { id: "audio-type-c-earpods", name: "Type-C TWS Earpods", cost: 900, description: "Wireless charging case • Touch control • Stereo sound" },
+            { id: "audio-basic-tws", name: "Basic Bluetooth TWS Earbuds", cost: 720, description: "Bluetooth 5.3 • Charging case • Touch control • Single-color options" },
+            { id: "audio-sports-tws", name: "Sports TWS Earbuds", cost: 1100, description: "Secure-fit ear hooks • Sweat resistant • Charging case" },
+            { id: "audio-earbud-airpods", name: "AirPods-Style TWS", cost: 1450, description: "Open-fit earbuds • Stereo mode • Charging case • Black and white" },
+            { id: "audio-neckband", name: "Bluetooth Neckband Earphones", cost: 850, description: "Light neckband • Built-in mic • 20-hour style battery" },
+            { id: "audio-noise-cancelling", name: "Noise-Cancelling TWS Earbuds", cost: 1800, description: "Active noise cancellation • Transparency mode • Charging case" },
+            { id: "audio-gaming-earbuds", name: "Low-Latency Gaming Earbuds", cost: 1300, description: "Gaming mode • In-ear mic • RGB charging case" },
+            { id: "audio-over-ear-budget", name: "Budget Wireless Headphones", cost: 1100, description: "Over-ear padded headphones • Bluetooth • AUX • Built-in mic" },
+            { id: "audio-over-ear-premium", name: "Premium Wireless Headphones", cost: 2100, description: "Deep bass • Foldable design • Microphone • 20–30 hour battery" },
+            { id: "audio-gaming-headset", name: "Gaming Over-Ear Headset", cost: 1500, description: "Soft earmuffs • Adjustable mic • LED lighting • 3.5mm or USB" },
+            { id: "audio-kids-headphones", name: "Kids Safe-Volume Headphones", cost: 900, description: "Volume-limited listening • Adjustable headband • Soft pads" },
+            { id: "audio-bluetooth-speaker", name: "Mini Bluetooth Speaker", cost: 950, description: "Portable wireless speaker • USB-C charging • Indoor and travel use" },
+            { id: "audio-earphone-case", name: "Silicone Earpod Case", cost: 250, description: "Protective case • Keychain loop • Black, clear and color options" }
+        ];
+        audioProducts.forEach(item => {
+            const retailPrice = Math.ceil((item.cost / 0.60) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === item.id);
+            if (!existing) {
+                storeData.products.push({
+                    id: item.id,
+                    name: item.name,
+                    price: retailPrice,
+                    category: "Audio",
+                    description: item.description,
+                    media: audioPhoto,
+                    badge: "40% Profit Target"
+                });
+            } else {
+                existing.name = item.name;
+                existing.price = retailPrice;
+                existing.category = "Audio";
+                existing.description = item.description;
+                existing.media = audioPhoto;
+                existing.badge = "40% Profit Target";
             }
         });
         persistStoreData();
