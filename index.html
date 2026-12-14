@@ -88,6 +88,7 @@
             <button onclick="filterCategory('Hair Accessories')" data-cat="Hair Accessories" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Hair Accessories</button>
             <button onclick="filterCategory('Bonnets &amp; Shower Caps')" data-cat="Bonnets &amp; Shower Caps" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Bonnets &amp; Shower Caps</button>
             <button onclick="filterCategory('Audio')" data-cat="Audio" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Headphones &amp; Earphones</button>
+            <button onclick="filterCategory('Jewelry')" data-cat="Jewelry" class="cat-btn bg-rose-50 text-slate-700 hover:bg-rose-100 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer">Jewelry</button>
             <button onclick="filterCategory('Bonnets Sale')" data-cat="Bonnets Sale" class="cat-btn bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer">🔥 Bonnets Sale</button>
             <span class="pr-3 shrink-0"></span>
         </div>
@@ -331,6 +332,7 @@
                         <option value="Hair Accessories">Hair Accessories</option>
                         <option value="Bonnets &amp; Shower Caps">Bonnets &amp; Shower Caps</option>
                         <option value="Audio">Headphones &amp; Earphones</option>
+                        <option value="Jewelry">Jewelry</option>
                         <option value="Bonnets Sale">Bonnets Sale</option>
                     </select>
                     <input type="text" id="new-prod-media" placeholder="Emoji or Image URL (e.g. 🧶)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
@@ -683,6 +685,45 @@
                 existing.description = item.description;
                 existing.media = audioPhoto;
                 existing.badge = "40% Profit Target";
+            }
+        });
+        persistStoreData();
+
+        const jewelryPhoto = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80";
+        const jewelryProducts = [
+            { id: "jewelry-stud-earrings", name: "Classic Stud Earrings", cost: 200, description: "Gold, silver or rose-gold finish • Hypoallergenic posts • Pack of 3 pairs" },
+            { id: "jewelry-hoop-earrings", name: "Hoop Earrings", cost: 300, description: "Small, medium and large hoops • Gold, silver or black finish" },
+            { id: "jewelry-drop-earrings", name: "Statement Drop Earrings", cost: 350, description: "Lightweight drop style • Pearl, crystal and bead designs" },
+            { id: "jewelry-ear-climber", name: "Ear Crawler Earrings", cost: 300, description: "Sparkling ear climbers • Multiple chain and crystal styles" },
+            { id: "jewelry-anklet-chain", name: "Leg Chain / Anklet", cost: 300, description: "Adjustable ankle chain • Gold or silver • Beads or charms" },
+            { id: "jewelry-beaded-leg-lace", name: "Beaded Leg Lace", cost: 350, description: "Decorative beaded ankle lace • Adjustable tie • Occasion wear" },
+            { id: "jewelry-leg-chain", name: "Double-Layer Leg Chain", cost: 450, description: "Layered waist and ankle chain • Gold or silver • Adjustable fit" },
+            { id: "jewelry-necklace-chain", name: "Fine Chain Necklace", cost: 300, description: "Gold or silver fine chain • 40–45cm • Pendant-ready" },
+            { id: "jewelry-necklace-layered", name: "Layered Necklace Set", cost: 500, description: "Two or three coordinated chains • Gold or silver finishes" },
+            { id: "jewelry-necklace-pendant", name: "Pendant Necklace", cost: 450, description: "Heart, moon, initials or crystal pendant • Adjustable chain" },
+            { id: "jewelry-choker", name: "Fashion Choker Necklace", cost: 350, description: "Velvet, bead or chain choker • Adjustable clasp" },
+            { id: "jewelry-pearl-set", name: "Pearl Jewelry Set", cost: 650, description: "Matching necklace and earrings • Classic occasion set" }
+        ];
+        jewelryProducts.forEach(item => {
+            const retailPrice = Math.ceil((item.cost / 0.50) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === item.id);
+            if (!existing) {
+                storeData.products.push({
+                    id: item.id,
+                    name: item.name,
+                    price: retailPrice,
+                    category: "Jewelry",
+                    description: item.description,
+                    media: jewelryPhoto,
+                    badge: "50% Profit Target"
+                });
+            } else {
+                existing.name = item.name;
+                existing.price = retailPrice;
+                existing.category = "Jewelry";
+                existing.description = item.description;
+                existing.media = jewelryPhoto;
+                existing.badge = "50% Profit Target";
             }
         });
         persistStoreData();
