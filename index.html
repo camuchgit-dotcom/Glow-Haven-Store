@@ -432,7 +432,7 @@
                     name: wig.name,
                     price: retailPrice,
                     category: "Wigs",
-                    description: `${wig.description} • Sizes/lengths: ${wig.lengths}`,
+                    description: `${wig.description} • Sizes/lengths: ${wig.lengths} • One-day delivery available`,
                     media: wigPhoto,
                     badge: wig.badge
                 });
@@ -440,9 +440,18 @@
                 existing.name = wig.name;
                 existing.price = retailPrice;
                 existing.category = "Wigs";
-                existing.description = `${wig.description} • Sizes/lengths: ${wig.lengths}`;
+                existing.description = `${wig.description} • Sizes/lengths: ${wig.lengths} • One-day delivery available`;
                 existing.media = wigPhoto;
                 existing.badge = wig.badge;
+            }
+        });
+        ["wg1", "wg2", "wg3", "wg4"].forEach(id => {
+            const wig = storeData.products.find(p => p.id === id);
+            if (wig) {
+                wig.badge = "One-Day Delivery";
+                if (!wig.description.includes("One-day delivery")) {
+                    wig.description += " • One-day delivery available";
+                }
             }
         });
         persistStoreData();
