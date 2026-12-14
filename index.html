@@ -493,6 +493,71 @@
         });
         persistStoreData();
 
+        const beautyPhoto = "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80";
+        const beautyProducts = [
+            { id: "beauty-vitamin-c-serum", name: "Vitamin C Face Serum", cost: 720, description: "Brightening and antioxidant serum • 30ml • All skin types" },
+            { id: "beauty-niacinamide", name: "Niacinamide Serum", cost: 720, description: "Pore and blemish care • 30ml • Suitable for combination and oily skin" },
+            { id: "beauty-hyaluronic", name: "Hyaluronic Acid Serum", cost: 720, description: "Deep hydration serum • 30ml • Dry and dehydrated skin" },
+            { id: "beauty-retinol", name: "Retinol Night Serum", cost: 900, description: "Night repair serum • 30ml • Evening use only" },
+            { id: "beauty-turmeric-soap", name: "Turmeric Brightening Soap", cost: 420, description: "Glow and tone bar • 100g • Face and body" },
+            { id: "beauty-kojic-soap", name: "Kojic Acid Soap", cost: 480, description: "Dark-spot care bar • 100g • Patch test before use" },
+            { id: "beauty-glow-scrub", name: "Exfoliating Sugar Body Scrub", cost: 650, description: "Smooth and polish scrub • 250g • 2–3 times weekly" },
+            { id: "beauty-body-lotion", name: "Whipped Shea Body Lotion", cost: 780, description: "Rich moisturizing lotion • 250ml • Dry to normal skin" },
+            { id: "beauty-body-mist", name: "24-Hour Body Mist", cost: 750, description: "Vanilla, berry or fresh floral fragrance • 250ml" },
+            { id: "beauty-matte-lipstick", name: "Matte Lipstick", cost: 420, description: "Long-wear matte lipstick • Nude, red, plum and brown shades" },
+            { id: "beauty-lip-gloss", name: "Non-Sticky Lip Gloss", cost: 350, description: "Clear, nude and shimmer finishes • High shine" },
+            { id: "beauty-lip-liner", name: "Lip Liner Pencil", cost: 300, description: "Long-wear defining pencil • Nude, brown and red shades" },
+            { id: "beauty-concealer", name: "Full-Coverage Concealer", cost: 650, description: "Buildable creamy concealer • Light to deep warm shades" },
+            { id: "beauty-foundation", name: "Liquid Foundation", cost: 950, description: "Natural semi-matte foundation • Light to deep shades" },
+            { id: "beauty-setting-spray", name: "Matte Setting Spray", cost: 650, description: "Long-lasting makeup setting mist • 100ml" },
+            { id: "beauty-setting-powder", name: "Loose Setting Powder", cost: 700, description: "Oil-control fine powder • Translucent and warm shades" },
+            { id: "beauty-mascara", name: "Volumizing Mascara", cost: 550, description: "Length and volume mascara • Black waterproof finish" },
+            { id: "beauty-eyeliner", name: "Liquid Eyeliner", cost: 400, description: "Precise waterproof liner • Jet black" },
+            { id: "beauty-eyeshadow", name: "Eyeshadow Palette", cost: 900, description: "Matte and shimmer palette • Nude, glam and colorful options" },
+            { id: "beauty-brow-pencil", name: "Eyebrow Pencil", cost: 350, description: "Fine-tip brow pencil • Brown and black shades" },
+            { id: "beauty-blush", name: "Compact Blush", cost: 500, description: "Soft matte and shimmer blush • Peach, rose and berry" },
+            { id: "beauty-highlighter", name: "Highlighter Palette", cost: 650, description: "Champagne and gold glow powders • Pressed and baked" },
+            { id: "beauty-contour", name: "Contour Stick", cost: 650, description: "Cream contour and sculpt stick • Light to deep tones" },
+            { id: "beauty-makeup-brushes", name: "Makeup Brush Set", cost: 850, description: "5-piece face and eye brush set • Synthetic soft fibers" },
+            { id: "beauty-beauty-blender", name: "Makeup Sponge", cost: 300, description: "Latex-free blending sponge • Suitable for base makeup" },
+            { id: "beauty-makeup-remover", name: "Makeup Remover Wipes", cost: 420, description: "Gentle cleansing wipes • Pack of 25" },
+            { id: "beauty-facial-cleanser", name: "Hydrating Facial Cleanser", cost: 780, description: "Daily gentle face wash • 150ml • Normal to dry skin" },
+            { id: "beauty-foaming-cleanser", name: "Foaming Facial Cleanser", cost: 780, description: "Deep daily cleanse • 150ml • Oily and combination skin" },
+            { id: "beauty-toner", name: "Balancing Facial Toner", cost: 650, description: "Alcohol-free toner • 150ml • Daily use" },
+            { id: "beauty-sunscreen", name: "SPF 50 Sunscreen", cost: 900, description: "Broad-spectrum daily sunscreen • 50ml • Lightweight finish" },
+            { id: "beauty-face-cream", name: "Daily Face Moisturizer", cost: 850, description: "Hydrating face cream • 50ml • Morning and evening" },
+            { id: "beauty-sheet-masks", name: "Sheet Mask Set", cost: 600, description: "Hydrating and brightening masks • 5-pack" },
+            { id: "beauty-pimple-patches", name: "Hydrocolloid Pimple Patches", cost: 450, description: "Invisible spot patches • 24–36 pieces" },
+            { id: "beauty-hand-cream", name: "Nourishing Hand Cream", cost: 350, description: "Non-greasy hand moisturizer • 75ml" },
+            { id: "beauty-nail-polish", name: "Nail Polish", cost: 300, description: "Fast-dry glossy polish • Red, pink, nude, black and color range" },
+            { id: "beauty-nail-kit", name: "Mini Nail Care Kit", cost: 550, description: "Clippers, file and cuticle tools • Complete compact set" },
+            { id: "beauty-fragrance", name: "Eau de Parfum", cost: 1200, description: "Long-lasting women's fragrance • Floral, sweet or fresh variants" },
+            { id: "beauty-deodorant", name: "Antiperspirant Deodorant", cost: 450, description: "Fresh 48-hour protection • Roll-on or spray" }
+        ];
+        beautyProducts.forEach(item => {
+            const retailPrice = Math.ceil((item.cost / 0.60) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === item.id);
+            if (!existing) {
+                storeData.products.push({
+                    id: item.id,
+                    name: item.name,
+                    price: retailPrice,
+                    category: "Beauty Products",
+                    description: item.description,
+                    media: beautyPhoto,
+                    badge: "Fast-Selling"
+                });
+            } else {
+                existing.name = item.name;
+                existing.price = retailPrice;
+                existing.category = "Beauty Products";
+                existing.description = item.description;
+                existing.media = beautyPhoto;
+                existing.badge = "Fast-Selling";
+            }
+        });
+        persistStoreData();
+
         let cart = {};
         let currentCategory = "All";
 
