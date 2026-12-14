@@ -479,6 +479,11 @@
                 }
             }
         });
+        const wg3 = storeData.products.find(p => p.id === "wg3");
+        if (wg3) {
+            wg3.price = 22500;
+            persistStoreData();
+        }
         persistStoreData();
 
         const kidsPhoto = "assets/kids.svg";
