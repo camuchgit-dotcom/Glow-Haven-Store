@@ -408,6 +408,45 @@
         });
         persistStoreData();
 
+        const wigPhoto = "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80";
+        const wigVariations = [
+            { id: "wg-bob", name: "Human-Hair Bob Wig", estimatedCost: 5100, lengths: "10–14 inches", description: "Silky or wavy bob • 13x4 lace • Adjustable cap 21–22 inches • 1, 1B, 2, 4, 30, 33, Burgundy & Ombre", badge: "40% Profit Target" },
+            { id: "wg-hd-frontal", name: "HD Lace Frontal Wig", estimatedCost: 7500, lengths: "16–24 inches", description: "Glueless HD frontal • 13x4 lace • Curly or straight • Adjustable cap • 1, 1B, 2, 4, 30, 33, Burgundy, 613 & Ombre", badge: "Premium" },
+            { id: "wg-closure", name: "5x5 Closure Wig", estimatedCost: 8700, lengths: "14–28 inches", description: "Beginner-friendly 5x5 closure • Bone straight or body wave • 21–22 inch adjustable cap • Natural and fashion colors", badge: "VIP" },
+            { id: "wg-headband", name: "Headband Wig", estimatedCost: 2700, lengths: "12–24 inches", description: "No lace, throw-on wig • 21–22 inch cap • Straight, kinky straight or curly • 1, 1B, 2, 4, 30 & Burgundy", badge: "Fast Selling" },
+            { id: "wg-pixie", name: "Pixie Cut Wig", estimatedCost: 3000, lengths: "Pixie / 8–10 inches", description: "Short textured pixie • Glueless design • Adjustable cap • Black, 1B, 2, Brown, Burgundy & Blonde", badge: "Low Maintenance" },
+            { id: "wg-kinky-curly", name: "Kinky Curly Wig", estimatedCost: 4200, lengths: "12–24 inches", description: "Natural 4C-style curls • Lace or headband cap • 21–22 inch adjustable fit • 1, 1B, 2, 4, 30 & 33", badge: "Natural Texture" },
+            { id: "wg-deep-wave", name: "Deep Wave Wig", estimatedCost: 6000, lengths: "14–26 inches", description: "Lustrous deep-wave texture • 4x4, 5x5 or 13x4 lace options • 1, 1B, 2, 4, 30, Burgundy, 613 & Ombre", badge: "Trending" },
+            { id: "wg-body-wave", name: "Body Wave Wig", estimatedCost: 5700, lengths: "14–26 inches", description: "Soft S-shaped body wave • Lace closure or frontal • Adjustable 21–22 inch cap • Black, brown, blonde and highlighted shades", badge: "Versatile" },
+            { id: "wg-braided", name: "Braided Wig", estimatedCost: 6500, lengths: "Box braids / locs / twists", description: "Ready-to-wear protective style • Lightweight braided construction • Adjustable straps • Natural, mixed and ombre shades", badge: "Ready to Wear" },
+            { id: "wg-copper", name: "Colored Fashion Wig", estimatedCost: 3900, lengths: "12–24 inches", description: "Straight or curly fashion wig • Burgundy, red, pink, purple, blue, copper, grey/silver, blonde and 613 shades", badge: "Statement Color" },
+            { id: "wg-synthetic", name: "Synthetic Everyday Wig", estimatedCost: 1800, lengths: "10–22 inches", description: "Affordable heat-resistant synthetic wig • Straight, wavy or curly • Adjustable 21–22 inch cap • Wide everyday color range", badge: "Budget Friendly" },
+            { id: "wg-kids", name: "Kids Wig / Braided Unit", estimatedCost: 2400, lengths: "Kids / 8–16 inches", description: "Lightweight kids wig or braided unit • Soft adjustable cap • Natural, black, brown, ombre and kid-friendly fashion colors", badge: "Kids" }
+        ];
+        wigVariations.forEach(wig => {
+            const retailPrice = Math.ceil((wig.estimatedCost / 0.60) / 50) * 50;
+            const existing = storeData.products.find(p => p.id === wig.id);
+            if (!existing) {
+                storeData.products.push({
+                    id: wig.id,
+                    name: wig.name,
+                    price: retailPrice,
+                    category: "Wigs",
+                    description: `${wig.description} • Sizes/lengths: ${wig.lengths}`,
+                    media: wigPhoto,
+                    badge: wig.badge
+                });
+            } else {
+                existing.name = wig.name;
+                existing.price = retailPrice;
+                existing.category = "Wigs";
+                existing.description = `${wig.description} • Sizes/lengths: ${wig.lengths}`;
+                existing.media = wigPhoto;
+                existing.badge = wig.badge;
+            }
+        });
+        persistStoreData();
+
         let cart = {};
         let currentCategory = "All";
 
