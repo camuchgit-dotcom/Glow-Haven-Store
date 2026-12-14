@@ -1174,8 +1174,7 @@
                 `const DEFAULT_STORE = ${serialized};
         let storeData =`
             );
-            const blob = new Blob(["<!DOCTYPE html>
-" + html], { type: "text/html" });
+            const blob = new Blob(["<!DOCTYPE html>\n" + html], { type: "text/html" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
