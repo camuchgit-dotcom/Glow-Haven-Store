@@ -376,6 +376,17 @@
             persistStoreData();
         }
 
+        const vanillaBerrySet = storeData.products.find(p => p.id === "bp2");
+        if (vanillaBerrySet) {
+            vanillaBerrySet.name = "24Hr Vanilla & Berry Body Mist + Lotion Set";
+            vanillaBerrySet.price = 2450;
+            vanillaBerrySet.category = "Beauty Products";
+            vanillaBerrySet.description = "250ml long-lasting vanilla body mist + berry whipped body lotion";
+            vanillaBerrySet.media = "assets/vanilla-berry-body-care-set.png?v=1";
+            vanillaBerrySet.badge = "Gift Favorite";
+            persistStoreData();
+        }
+
         if (!storeData.products.some(p => p.id === "avis-braids")) {
             storeData.products.unshift({
                 id: "avis-braids",
@@ -936,8 +947,9 @@
                 const mediaIsBoneStraightClosureWig = prod.id === "wg3";
                 const mediaIsKinkyStraightHeadbandWig = prod.id === "wg4";
                 const mediaIsVitaminCGlowDuo = prod.id === "bp1";
+                const mediaIsVanillaBerrySet = prod.id === "bp2";
                 const mediaHtml = isUrl
-                    ? `<img src="${mediaIsKidsJogger ? "assets/kids-jogger.jpg?v=3" : mediaIsGirlsTulleDress ? "assets/girls-tulle-dress.jpeg?v=1" : mediaIsKidsDenimSet ? "assets/kids-denim-duo.png?v=1" : mediaIsBabyRompers ? "assets/baby-rompers-3pack.png?v=1" : mediaIsBobWig ? "assets/human-hair-bob-wig.jpg?v=1" : mediaIsCurlyLaceWig ? "assets/curly-lace-frontal-wig.jpg?v=1" : mediaIsBoneStraightClosureWig ? "assets/bone-straight-closure-wig.jpg?v=1" : mediaIsKinkyStraightHeadbandWig ? "assets/kinky-straight-headband-wig.jpg?v=1" : mediaIsVitaminCGlowDuo ? "assets/vitamin-c-glow-duo.png?v=1" : prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:320px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsGirlsTulleDress || mediaIsKidsDenimSet || mediaIsBabyRompers || mediaIsBobWig || mediaIsCurlyLaceWig || mediaIsBoneStraightClosureWig || mediaIsKinkyStraightHeadbandWig || mediaIsVitaminCGlowDuo ? 'style="width:100%;height:280px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
+                    ? `<img src="${mediaIsKidsJogger ? "assets/kids-jogger.jpg?v=3" : mediaIsGirlsTulleDress ? "assets/girls-tulle-dress.jpeg?v=1" : mediaIsKidsDenimSet ? "assets/kids-denim-duo.png?v=1" : mediaIsBabyRompers ? "assets/baby-rompers-3pack.png?v=1" : mediaIsBobWig ? "assets/human-hair-bob-wig.jpg?v=1" : mediaIsCurlyLaceWig ? "assets/curly-lace-frontal-wig.jpg?v=1" : mediaIsBoneStraightClosureWig ? "assets/bone-straight-closure-wig.jpg?v=1" : mediaIsKinkyStraightHeadbandWig ? "assets/kinky-straight-headband-wig.jpg?v=1" : mediaIsVitaminCGlowDuo ? "assets/vitamin-c-glow-duo.png?v=1" : mediaIsVanillaBerrySet ? "assets/vanilla-berry-body-care-set.png?v=1" : prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" ${mediaIsKidsJogger ? 'style="width:100%;height:320px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsGirlsTulleDress || mediaIsKidsDenimSet || mediaIsBabyRompers || mediaIsBobWig || mediaIsCurlyLaceWig || mediaIsBoneStraightClosureWig || mediaIsKinkyStraightHeadbandWig || mediaIsVitaminCGlowDuo || mediaIsVanillaBerrySet ? 'style="width:100%;height:280px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : mediaIsBraidPhoto ? 'style="width:100%;height:144px;object-fit:contain;object-position:center;background:#fff1f2;padding:4px;border-radius:12px"' : 'class="w-full h-36 object-cover rounded-xl"' }>`
                     : `<div class="w-full h-36 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-5xl">${prod.media || "🛍️"}</div>`;
 
                 return `
