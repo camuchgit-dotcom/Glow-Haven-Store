@@ -815,7 +815,7 @@
 
             grid.innerHTML = filtered.map(prod => {
                 const qty = cart[prod.id] || 0;
-                const isUrl = typeof prod.media === "string" && (prod.media.startsWith("http") || prod.media.startsWith("data:"));
+                const isUrl = typeof prod.media === "string" && /^(https?:|data:|assets\/)/i.test(prod.media);
                 const mediaHtml = isUrl
                     ? `<img src="${prod.media}" alt="${prod.name}" onerror="this.outerHTML='<div class=\\'text-4xl\\'>🛍️</div>'" class="w-full h-36 object-cover rounded-xl">`
                     : `<div class="w-full h-36 rounded-xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center text-5xl">${prod.media || "🛍️"}</div>`;
