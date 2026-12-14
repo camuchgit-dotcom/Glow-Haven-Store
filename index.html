@@ -374,6 +374,40 @@
             }
         }
 
+        const HAIR_ACCESSORY_PHOTO = "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80";
+        const hairAccessories = [
+            { id: "ha-bonnets", name: "Satin Sleep Bonnet", price: 650, description: "Gentle, wide-band satin bonnet for braids, natural hair and wigs", badge: "Best Seller" },
+            { id: "ha-scrunchies", name: "Satin Scrunchies (Set)", price: 300, description: "Soft satin scrunchies • Set of 3 • Gentle hold without pulling", badge: "Popular" },
+            { id: "ha-claw-clips", name: "Matte Claw Clips", price: 350, description: "Strong-grip claw clips • Available in neutral and bold colors", badge: "Everyday" },
+            { id: "ha-bobby-pins", name: "Bobby Pins Pack", price: 200, description: "Secure metal bobby pins • Assorted black and neutral colors", badge: "Value Pack" },
+            { id: "ha-headbands", name: "Stretch Hair Headband", price: 350, description: "Comfortable stretch headband for makeup, styling and casual wear", badge: "New" },
+            { id: "ha-bow-set", name: "Grosgrain Bow Set", price: 350, description: "No-slip bows and clips • Set of 10 • Pastel and bright colors", badge: "Kids Favorite" },
+            { id: "ha-hair-ties", name: "Elastic Hair Ties Pack", price: 250, description: "Strong, snag-free elastic ties • Set of 12", badge: "Value Pack" },
+            { id: "ha-edge-brush", name: "Edge Brush & Wax Kit", price: 350, description: "Boar-bristle edge brush and styling wax for sleek baby hairs", badge: "Styling Essential" },
+            { id: "ha-wig-cap", name: "Breathable Wig Cap", price: 300, description: "Light, stretchy cap for wigs and protective styles • Multiple colors", badge: "Wig Essential" },
+            { id: "ha-hair-scarf", name: "Silk-Style Hair Scarf", price: 500, description: "Soft satin-look scarf for wrapping, styling and protective coverage", badge: "Versatile" },
+            { id: "ha-ribbon", name: "Braiding Ribbon Set", price: 250, description: "Decorative ribbon strands for braids, ponies and celebration styles", badge: "Set" },
+            { id: "ha-detangle-comb", name: "Wide-Tooth Detangling Comb", price: 250, description: "Gentle wide-tooth comb for wet, curly or textured hair", badge: "Hair Care" }
+        ];
+        hairAccessories.forEach(item => {
+            const existing = storeData.products.find(p => p.id === item.id);
+            if (!existing) {
+                storeData.products.push({
+                    ...item,
+                    category: "Hair Accessories",
+                    media: HAIR_ACCESSORY_PHOTO
+                });
+            } else {
+                existing.name = item.name;
+                existing.price = item.price;
+                existing.category = "Hair Accessories";
+                existing.description = item.description;
+                existing.badge = item.badge;
+                existing.media = HAIR_ACCESSORY_PHOTO;
+            }
+        });
+        persistStoreData();
+
         let cart = {};
         let currentCategory = "All";
 
