@@ -366,7 +366,7 @@
                 price: 100,
                 category: "Braids",
                 description: "KES 100 per piece • Shades: 1 Jet Black, 1B Off-Black, 2 Darkest Brown, 4 Medium Brown, 30 Light Auburn, 33 Dark Auburn, 350 Ginger, 613 Platinum Blonde, Burgundy, Wine, Pink, Purple, Blue, Green, Red, Silver/Grey, Blonde, Ombre & Mixed Ombre",
-                media: "🧶",
+                media: "assets/hair.svg",
                 badge: "Many Shades Available"
             });
             persistStoreData();
@@ -378,11 +378,12 @@
                 avisBraids.category = "Braids";
                 avisBraids.description = "KES 100 per piece • Shades: 1 Jet Black, 1B Off-Black, 2 Darkest Brown, 4 Medium Brown, 30 Light Auburn, 33 Dark Auburn, 350 Ginger, 613 Platinum Blonde, Burgundy, Wine, Pink, Purple, Blue, Green, Red, Silver/Grey, Blonde, Ombre & Mixed Ombre";
                 avisBraids.badge = "Many Shades Available";
+                avisBraids.media = "assets/hair.svg";
                 persistStoreData();
             }
         }
 
-        const HAIR_ACCESSORY_PHOTO = "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80";
+        const HAIR_ACCESSORY_PHOTO = "assets/hair.svg";
         const hairAccessories = [
             { id: "ha-bonnets", name: "Satin Sleep Bonnet", price: 750, description: "Gentle, wide-band satin bonnet for braids, natural hair and wigs", badge: "Best Seller" },
             { id: "ha-scrunchies", name: "Satin Scrunchies (Set)", price: 300, description: "Soft satin scrunchies • Set of 3 • Gentle hold without pulling", badge: "Popular" },
@@ -416,7 +417,7 @@
         });
         persistStoreData();
 
-        const wigPhoto = "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80";
+        const wigPhoto = "assets/wigs.svg";
         const wigVariations = [
             { id: "wg-bob", name: "Human-Hair Bob Wig", estimatedCost: 5100, lengths: "10–14 inches", description: "Silky or wavy bob • 13x4 lace • Adjustable cap 21–22 inches • 1, 1B, 2, 4, 30, 33, Burgundy & Ombre", badge: "40% Profit Target" },
             { id: "wg-hd-frontal", name: "HD Lace Frontal Wig", estimatedCost: 7500, lengths: "16–24 inches", description: "Glueless HD frontal • 13x4 lace • Curly or straight • Adjustable cap • 1, 1B, 2, 4, 30, 33, Burgundy, 613 & Ombre", badge: "Premium" },
@@ -464,7 +465,7 @@
         });
         persistStoreData();
 
-        const kidsPhoto = "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80";
+        const kidsPhoto = "assets/kids.svg";
         const kidsClothing = [
             { id: "kids-cotton-set", name: "Kids Cotton 2-Piece Set", cost: 780, sizes: "2–8 years", description: "Soft breathable cotton top and trousers • Unisex colors" },
             { id: "kids-princess-dress", name: "Girls Princess Tulle Dress", cost: 1050, sizes: "1–7 years", description: "Party, birthday and church-ready tulle dress • Blush, lilac and red" },
@@ -501,7 +502,7 @@
         });
         persistStoreData();
 
-        const beautyPhoto = "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80";
+        const beautyPhoto = "assets/beauty.svg";
         const beautyProducts = [
             { id: "beauty-vitamin-c-serum", name: "Vitamin C Face Serum", cost: 720, description: "Brightening and antioxidant serum • 30ml • All skin types" },
             { id: "beauty-niacinamide", name: "Niacinamide Serum", cost: 720, description: "Pore and blemish care • 30ml • Suitable for combination and oily skin" },
@@ -566,7 +567,7 @@
         });
         persistStoreData();
 
-        const bagPhoto = "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80";
+        const bagPhoto = "assets/bags.svg";
         const shoppingBags = [
             { id: "bag-foldable-tote", name: "Foldable Reusable Shopping Tote", cost: 180, sizes: "Small / Medium / Large", description: "Lightweight reusable tote • Folds flat • Grocery and everyday use" },
             { id: "bag-heavy-canvas", name: "Heavy-Duty Canvas Shopping Bag", cost: 450, sizes: "Medium / Large", description: "Strong canvas bag • Reinforced handles • Market and grocery use" },
@@ -603,7 +604,7 @@
         });
         persistStoreData();
 
-        const bonnetPhoto = "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80";
+        const bonnetPhoto = "assets/bonnets.svg";
         const bonnetAndShowerCaps = [
             { id: "bonnet-satin-standard", name: "Standard Satin Sleep Bonnet", cost: 260, sizes: "Adult / Large", description: "Smooth satin lining • Elastic band • Protection from dryness and frizz" },
             { id: "bonnet-satin-reversible", name: "Reversible Satin Bonnet", cost: 380, sizes: "Adult / Jumbo", description: "Two satin colors in one • Adjustable tie • Reusable and gentle" },
@@ -647,7 +648,7 @@
         });
         persistStoreData();
 
-        const audioPhoto = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80";
+        const audioPhoto = "assets/audio.svg";
         const audioProducts = [
             { id: "audio-wired-earphones", name: "Wired 3.5mm Earphones", cost: 300, description: "Clear sound • Built-in mic • 3.5mm • Black and white" },
             { id: "audio-usb-c-earphones", name: "USB-C Wired Earphones", cost: 450, description: "USB-C digital audio • Built-in mic • Compatible with USB-C phones" },
@@ -689,7 +690,7 @@
         });
         persistStoreData();
 
-        const jewelryPhoto = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80";
+        const jewelryPhoto = "assets/jewelry.svg";
         const jewelryProducts = [
             { id: "jewelry-stud-earrings", name: "Classic Stud Earrings", cost: 200, description: "Gold, silver or rose-gold finish • Hypoallergenic posts • Pack of 3 pairs" },
             { id: "jewelry-hoop-earrings", name: "Hoop Earrings", cost: 300, description: "Small, medium and large hoops • Gold, silver or black finish" },
@@ -724,6 +725,24 @@
                 existing.description = item.description;
                 existing.media = jewelryPhoto;
                 existing.badge = "50% Profit Target";
+            }
+        });
+
+        const categoryPhotos = {
+            "Braids": "assets/hair.svg",
+            "Wigs": "assets/wigs.svg",
+            "Kids Clothing": "assets/kids.svg",
+            "Beauty Products": "assets/beauty.svg",
+            "Shopping Bags": "assets/bags.svg",
+            "Bonnets & Shower Caps": "assets/bonnets.svg",
+            "Hair Accessories": "assets/hair.svg",
+            "Bonnets Sale": "assets/bonnets.svg",
+            "Audio": "assets/audio.svg",
+            "Jewelry": "assets/jewelry.svg"
+        };
+        storeData.products.forEach(product => {
+            if (categoryPhotos[product.category]) {
+                product.media = categoryPhotos[product.category];
             }
         });
         persistStoreData();
