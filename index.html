@@ -963,6 +963,8 @@
                 product.media = categoryPhotos[product.category];
             }
         });
+        const satinSleepBonnet = storeData.products.find(product => product.id === "ha-bonnets");
+        if (satinSleepBonnet) satinSleepBonnet.media = "assets/luxurious-satin-bonnet-collection.png?v=1";
         const wigMeltKitCard = storeData.products.find(product => product.id === "ha3");
         if (wigMeltKitCard) wigMeltKitCard.media = "assets/wig-melt-band-edge-brush-wax-kit.png?v=1";
         const jumboClawClipsCard = storeData.products.find(product => product.id === "ha4");
