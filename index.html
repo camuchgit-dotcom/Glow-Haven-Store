@@ -954,6 +954,8 @@
                 product.media = categoryPhotos[product.category];
             }
         });
+        const wigMeltKitCard = storeData.products.find(product => product.id === "ha3");
+        if (wigMeltKitCard) wigMeltKitCard.media = "assets/wig-melt-band-edge-brush-wax-kit.svg?v=2";
         const kidsJogger = storeData.products.find(product => product.id === "kc1");
         if (kidsJogger) kidsJogger.media = "assets/kids-jogger.jpg?v=2";
         const girlsTulleDress = storeData.products.find(product => product.id === "kc2");
