@@ -398,14 +398,6 @@
             persistStoreData();
         }
 
-        ["beauty-concealer", "beauty-setting-spray"].forEach(id => {
-            const beautyItem = storeData.products.find(p => p.id === id);
-            if (beautyItem) {
-                beautyItem.price = 2750;
-                persistStoreData();
-            }
-        });
-
         if (!storeData.products.some(p => p.id === "avis-braids")) {
             storeData.products.unshift({
                 id: "avis-braids",
@@ -615,6 +607,14 @@
                 existing.description = item.description;
                 existing.media = beautyPhoto;
                 existing.badge = "Fast-Selling";
+            }
+        });
+        persistStoreData();
+
+        ["beauty-concealer", "beauty-setting-spray"].forEach(id => {
+            const beautyItem = storeData.products.find(p => p.id === id);
+            if (beautyItem) {
+                beautyItem.price = 2750;
             }
         });
         persistStoreData();
