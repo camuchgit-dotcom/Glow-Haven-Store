@@ -526,7 +526,7 @@
 
         const HAIR_ACCESSORY_PHOTO = "assets/hair.svg";
         const hairAccessories = [
-            { id: "ha-bonnets", name: "Satin Sleep Bonnet", price: 750, description: "Gentle, wide-band satin bonnet for braids, natural hair and wigs", badge: "Best Seller" },
+            { id: "ha-bonnets", name: "Satin Sleep Bonnet", price: 750, priceDisplay: "KES 300–800", description: "Gentle, wide-band satin bonnet for braids, natural hair and wigs", badge: "Best Seller" },
             { id: "ha-scrunchies", name: "Satin Scrunchies (Set)", price: 300, description: "Soft satin scrunchies • Set of 3 • Gentle hold without pulling", badge: "Popular" },
             { id: "ha-claw-clips", name: "Matte Claw Clips", price: 350, description: "Strong-grip claw clips • Available in neutral and bold colors", badge: "Everyday" },
             { id: "ha-bobby-pins", name: "Bobby Pins Pack", price: 200, description: "Secure metal bobby pins • Assorted black and neutral colors", badge: "Value Pack" },
@@ -553,6 +553,8 @@
                 existing.category = "Hair Accessories";
                 existing.description = item.description;
                 existing.badge = item.badge;
+                if (item.priceDisplay) existing.priceDisplay = item.priceDisplay;
+                else delete existing.priceDisplay;
                 existing.media = HAIR_ACCESSORY_PHOTO;
             }
         });
@@ -1098,7 +1100,7 @@
                         </div>
 
                         <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                            <div class="text-base font-extrabold text-slate-900">${formatKES(prod.price)}</div>
+                            <div class="text-base font-extrabold text-slate-900">${prod.priceDisplay || formatKES(prod.price)}</div>
                             ${qty === 0
                                 ? `<button onclick="updateQty('${prod.id}', 1)" class="bg-boutique hover:bg-boutique-dark text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer">+ Add</button>`
                                 : `<div class="flex items-center gap-2 bg-rose-50 border border-rose-200 rounded-xl px-2 py-1">
