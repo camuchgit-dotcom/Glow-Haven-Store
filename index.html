@@ -375,6 +375,11 @@
             if (saved) storeData = JSON.parse(saved);
         } catch (e) {}
 
+        storeData.products = storeData.products.filter(product =>
+            product.id !== "ha-claw-clips" && product.id !== "ha-bobby-pins"
+        );
+        persistStoreData();
+
         const removedBundleIndex = storeData.products.findIndex(p => p.id === "bn4");
         if (removedBundleIndex !== -1) {
             storeData.products.splice(removedBundleIndex, 1);
@@ -528,8 +533,6 @@
         const hairAccessories = [
             { id: "ha-bonnets", name: "Satin Sleep Bonnet", price: 750, priceDisplay: "KES 300–750", description: "Gentle, wide-band satin bonnet for braids, natural hair and wigs", badge: "Best Seller" },
             { id: "ha-scrunchies", name: "Satin Scrunchies (Set)", price: 600, description: "Soft satin scrunchies • Set of 3 • Gentle hold without pulling", badge: "Popular" },
-            { id: "ha-claw-clips", name: "Matte Claw Clips", price: 350, description: "Strong-grip claw clips • Available in neutral and bold colors", badge: "Everyday" },
-            { id: "ha-bobby-pins", name: "Bobby Pins Pack", price: 200, description: "Secure metal bobby pins • Assorted black and neutral colors", badge: "Value Pack" },
             { id: "ha-headbands", name: "Stretch Hair Headband", price: 350, description: "Comfortable stretch headband for makeup, styling and casual wear", badge: "New" },
             { id: "ha-bow-set", name: "Grosgrain Bow Set", price: 350, description: "No-slip bows and clips • Set of 10 • Pastel and bright colors", badge: "Kids Favorite" },
             { id: "ha-hair-ties", name: "Elastic Hair Ties Pack", price: 250, description: "Strong, snag-free elastic ties • Set of 12", badge: "Value Pack" },
