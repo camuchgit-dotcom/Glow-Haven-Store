@@ -527,7 +527,7 @@
         const HAIR_ACCESSORY_PHOTO = "assets/hair.svg";
         const hairAccessories = [
             { id: "ha-bonnets", name: "Satin Sleep Bonnet", price: 750, priceDisplay: "KES 300–750", description: "Gentle, wide-band satin bonnet for braids, natural hair and wigs", badge: "Best Seller" },
-            { id: "ha-scrunchies", name: "Satin Scrunchies (Set)", price: 300, description: "Soft satin scrunchies • Set of 3 • Gentle hold without pulling", badge: "Popular" },
+            { id: "ha-scrunchies", name: "Satin Scrunchies (Set)", price: 600, description: "Soft satin scrunchies • Set of 3 • Gentle hold without pulling", badge: "Popular" },
             { id: "ha-claw-clips", name: "Matte Claw Clips", price: 350, description: "Strong-grip claw clips • Available in neutral and bold colors", badge: "Everyday" },
             { id: "ha-bobby-pins", name: "Bobby Pins Pack", price: 200, description: "Secure metal bobby pins • Assorted black and neutral colors", badge: "Value Pack" },
             { id: "ha-headbands", name: "Stretch Hair Headband", price: 350, description: "Comfortable stretch headband for makeup, styling and casual wear", badge: "New" },
@@ -965,6 +965,8 @@
         });
         const satinSleepBonnet = storeData.products.find(product => product.id === "ha-bonnets");
         if (satinSleepBonnet) satinSleepBonnet.media = "assets/luxurious-satin-bonnet-collection.png?v=1";
+        const satinScrunchies = storeData.products.find(product => product.id === "ha-scrunchies");
+        if (satinScrunchies) satinScrunchies.media = "assets/satin-scrunchies-colourful.png?v=1";
         const wigMeltKitCard = storeData.products.find(product => product.id === "ha3");
         if (wigMeltKitCard) wigMeltKitCard.media = "assets/wig-melt-band-edge-brush-wax-kit.png?v=1";
         const jumboClawClipsCard = storeData.products.find(product => product.id === "ha4");
